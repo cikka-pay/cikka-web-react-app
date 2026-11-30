@@ -18,14 +18,16 @@ export function SmoothScroll() {
 
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    // Initialize Lenis with universal fluid momentum across desktop, mobile, and tablet
+    const isMobile = window.innerWidth < 768;
+
+    // Initialize Lenis for desktop wheel smoothness; let mobile use native 120fps touch momentum
     const lenis = new Lenis({
       duration: 1.0,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      syncTouch: true,
+      syncTouch: !isMobile,
       touchMultiplier: 1.0,
       wheelMultiplier: 1.0,
       autoResize: true,
@@ -67,10 +69,14 @@ export function SmoothScroll() {
     // Make lenis globally accessible
     (window as unknown as { lenis?: Lenis }).lenis = lenis;
 
-    // Refresh ScrollTrigger and Lenis after resize/font/DOM load
+    // Refresh ScrollTrigger and Lenis only when width changes (avoids mobile URL bar resize jank)
+    let lastWidth = window.innerWidth;
     const handleResize = () => {
-      lenis.resize();
-      ScrollTrigger.refresh();
+      if (window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth;
+        lenis.resize();
+        ScrollTrigger.refresh();
+      }
     };
 
     window.addEventListener("resize", handleResize, { passive: true });

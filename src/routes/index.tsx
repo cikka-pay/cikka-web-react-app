@@ -164,8 +164,8 @@ function Header() {
           rel="noopener noreferrer"
           style={{ color: isLight ? "#000000" : "#ffffff" }}
           className={`inline-flex items-center justify-center font-medium text-[13px] px-4 sm:px-4.5 py-2 rounded-full border shadow-[0_2px_12px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-500 active:scale-95 cursor-pointer select-none ${isLight
-              ? "bg-black/5 hover:bg-black/10 text-black border-black/15 shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
-              : "bg-[#15151c]/90 hover:bg-[#22222c] text-white border-white/20"
+            ? "bg-black/5 hover:bg-black/10 text-black border-black/15 shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
+            : "bg-[#15151c]/90 hover:bg-[#22222c] text-white border-white/20"
             }`}
         >
           <span className="font-medium">Sign in</span>
@@ -175,8 +175,8 @@ function Header() {
           href="/get-app"
           style={{ color: isLight ? "#ffffff" : "#000000" }}
           className={`inline-flex items-center justify-center font-semibold text-[13px] px-5 sm:px-5.5 py-2 rounded-full border shadow-[0_2px_14px_rgba(0,0,0,0.25)] transition-all duration-500 active:scale-95 cursor-pointer select-none ${isLight
-              ? "bg-black hover:bg-neutral-900 text-white border-black/20"
-              : "bg-white hover:bg-neutral-100 text-black border-black/10"
+            ? "bg-black hover:bg-neutral-900 text-white border-black/20"
+            : "bg-white hover:bg-neutral-100 text-black border-black/10"
             }`}
         >
           <span className="font-semibold">Get app</span>
@@ -191,11 +191,12 @@ function Header() {
 // =========================================================================
 function UnifiedPhoneShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { width } = useWindowSize();
+  const { width, height } = useWindowSize();
 
   // Responsive breakpoints
   const isStacked = width < 1024;
   const isMobile = width < 640;
+  const isShortMobile = isMobile && height < 720;
   const isTablet = width >= 640 && width < 1024;
   const isLargeDesktop = width >= 1280;
 
@@ -204,7 +205,11 @@ function UnifiedPhoneShowcase() {
   const phoneShiftX = isStacked ? 0 : isLargeDesktop ? 275 : 210;
 
   // Hero start Y: phone enters from below, slides up as user scrolls
-  const heroStartY = isMobile ? 150 : isTablet ? 190 : 250;
+  const heroStartY = isMobile ? 120 : isTablet ? 190 : 250;
+
+  // On mobile, dock the phone in the upper half just below the header so the text sits close beneath it
+  const mobileDockY = Math.round(Math.max(isShortMobile ? 198 : 215, height * 0.275) - height / 2);
+  const mobileScale = isShortMobile ? 0.5 : 0.55;
 
   // Track scroll throughout the sequence
   const { scrollYProgress } = useScroll({
@@ -216,20 +221,26 @@ function UnifiedPhoneShowcase() {
   const smoothProgress = scrollYProgress;
 
   // --- 1. HERO STAGE ("We've Got You") ---
-  const heroOpacity = useTransform(smoothProgress, [0.0, 0.04, 0.09], [1, 0.1, 0]);
-  const heroVisibility = useTransform(smoothProgress, (p) => (p > 0.09 ? "hidden" : "visible"));
-  const heroY = useTransform(smoothProgress, [0.0, 0.10], [0, -70]);
-  const heroScale = useTransform(smoothProgress, [0.0, 0.10], [1, 0.94]);
+  const heroOpacity = useTransform(
+    smoothProgress,
+    isMobile ? [0.0, 0.1, 0.2] : [0.0, 0.04, 0.09],
+    [1, 0.1, 0]
+  );
+  const heroVisibility = useTransform(smoothProgress, (p) =>
+    p > (isMobile ? 0.21 : 0.09) ? "hidden" : "visible"
+  );
+  const heroY = useTransform(smoothProgress, isMobile ? [0.0, 0.2] : [0.0, 0.1], [0, -70]);
+  const heroScale = useTransform(smoothProgress, isMobile ? [0.0, 0.2] : [0.0, 0.1], [1, 0.94]);
 
   // --- 2. QUICK ACTIONS STAGE (Left Column on desktop / Bottom on mobile) ---
   const quickActionsOpacity = useTransform(
     smoothProgress,
-    [0.14, 0.24, 0.54, 0.62],
+    isMobile ? [0.2, 0.32, 0.56, 0.66] : [0.14, 0.24, 0.54, 0.62],
     [0, 1, 1, 0]
   );
   const quickActionsVisibility = useTransform(
     smoothProgress,
-    (p) => (p > 0.12 && p < 0.64 ? "visible" : "hidden")
+    (p) => (p > (isMobile ? 0.18 : 0.12) && p < (isMobile ? 0.68 : 0.64) ? "visible" : "hidden")
   );
   const quickActionsX = useTransform(
     smoothProgress,
@@ -245,12 +256,12 @@ function UnifiedPhoneShowcase() {
   // --- 3. LARGE PAYMENTS STAGE (Right Column on desktop / Bottom on mobile) ---
   const largePaymentsOpacity = useTransform(
     smoothProgress,
-    [0.64, 0.74, 0.96, 1.0],
+    isMobile ? [0.66, 0.78, 0.96, 1.0] : [0.64, 0.74, 0.96, 1.0],
     [0, 1, 1, 1]
   );
   const largePaymentsVisibility = useTransform(
     smoothProgress,
-    (p) => (p > 0.60 ? "visible" : "hidden")
+    (p) => (p > (isMobile ? 0.64 : 0.6) ? "visible" : "hidden")
   );
   const largePaymentsX = useTransform(
     smoothProgress,
@@ -274,8 +285,13 @@ function UnifiedPhoneShowcase() {
   // KEY SCROLL PARALLAX: When stacked (<1024px), phone docks in upper half giving clear space for text & cards below
   const phoneY = useTransform(
     smoothProgress,
-    [0.0, 0.18, 0.30, 1.0],
-    [heroStartY, 0, isMobile ? -205 : isTablet ? -165 : 0, isMobile ? -205 : isTablet ? -165 : 0]
+    isMobile ? [0.0, 0.16, 0.3, 1.0] : [0.0, 0.18, 0.3, 1.0],
+    [
+      heroStartY,
+      isMobile ? mobileDockY * 0.45 : 0,
+      isMobile ? mobileDockY : isTablet ? -165 : 0,
+      isMobile ? mobileDockY : isTablet ? -165 : 0,
+    ]
   );
 
   // 3D Perspective Tilt (zero tilt on mobile for maximum 120fps GPU performance)
@@ -293,29 +309,41 @@ function UnifiedPhoneShowcase() {
     smoothProgress,
     [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
     [
-      isMobile ? 0.52 : isTablet ? 0.62 : 0.86,
-      isMobile ? 0.54 : isTablet ? 0.65 : 0.88,
-      isMobile ? 0.55 : isTablet ? 0.68 : 0.88,
-      isMobile ? 0.55 : isTablet ? 0.68 : 0.88,
-      isMobile ? 0.55 : isTablet ? 0.68 : 0.88,
-      isMobile ? 0.55 : isTablet ? 0.68 : 0.88,
+      isMobile ? mobileScale - 0.03 : isTablet ? 0.62 : 0.86,
+      isMobile ? mobileScale - 0.01 : isTablet ? 0.65 : 0.88,
+      isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
+      isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
+      isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
+      isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
     ]
   );
 
   // Screen Content Crossfades inside the SINGLE Phone
-  const screen1Opacity = useTransform(smoothProgress, [0.0, 0.05, 0.10], [1, 0.2, 0]);
-  const screen1Visibility = useTransform(smoothProgress, (p) => (p > 0.10 ? "hidden" : "visible"));
+  const screen1Opacity = useTransform(
+    smoothProgress,
+    isMobile ? [0.0, 0.11, 0.21] : [0.0, 0.05, 0.1],
+    [1, 0.2, 0]
+  );
+  const screen1Visibility = useTransform(smoothProgress, (p) =>
+    p > (isMobile ? 0.22 : 0.1) ? "hidden" : "visible"
+  );
   const screen2Opacity = useTransform(
     smoothProgress,
-    [0.14, 0.24, 0.56, 0.64],
+    isMobile ? [0.2, 0.32, 0.56, 0.66] : [0.14, 0.24, 0.56, 0.64],
     [0, 1, 1, 0]
   );
   const screen2Visibility = useTransform(
     smoothProgress,
-    (p) => (p > 0.12 && p < 0.66 ? "visible" : "hidden")
+    (p) => (p > (isMobile ? 0.18 : 0.12) && p < (isMobile ? 0.68 : 0.66) ? "visible" : "hidden")
   );
-  const screen3Opacity = useTransform(smoothProgress, [0.62, 0.72, 1.0], [0, 1, 1]);
-  const screen3Visibility = useTransform(smoothProgress, (p) => (p > 0.60 ? "visible" : "hidden"));
+  const screen3Opacity = useTransform(
+    smoothProgress,
+    isMobile ? [0.66, 0.78, 1.0] : [0.62, 0.72, 1.0],
+    [0, 1, 1]
+  );
+  const screen3Visibility = useTransform(smoothProgress, (p) =>
+    p > (isMobile ? 0.64 : 0.6) ? "visible" : "hidden"
+  );
 
   // Ambient Dynamic Purple Glow — also follows phone X
   const glowX = useTransform(
@@ -328,10 +356,10 @@ function UnifiedPhoneShowcase() {
     <div
       ref={containerRef}
       className="relative w-full bg-[#000000] text-white selection:bg-purple-500/30 overflow-visible"
-      style={{ height: isMobile ? "240vh" : isTablet ? "280vh" : "420vh" }}
+      style={{ height: isMobile ? "165vh" : isTablet ? "280vh" : "420vh" }}
     >
       {/* Sticky Fullscreen Viewport */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between pt-14 sm:pt-24 pb-3 sm:pb-8 px-4 sm:px-12 lg:px-20">
+      <div className="sticky top-0 h-[100dvh] sm:h-screen w-full overflow-hidden flex flex-col justify-between pt-14 sm:pt-24 pb-3 sm:pb-8 px-4 sm:px-12 lg:px-20">
         {/* Ambient Radial Background Glows matching Reference */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
           {/* Main Following Purple Halo behind Phone */}
@@ -381,7 +409,7 @@ function UnifiedPhoneShowcase() {
           }}
           className="absolute
             left-0 right-0 mx-auto lg:left-14 xl:left-24 2xl:left-36 lg:right-auto
-            bottom-20 xs:bottom-24 sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[50%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[94%] xs:max-w-[390px] sm:max-w-[460px] lg:max-w-md xl:max-w-lg
             flex flex-col justify-center items-center lg:items-start
             text-center lg:text-left px-2 lg:px-0 will-change-transform"
@@ -394,12 +422,12 @@ function UnifiedPhoneShowcase() {
               Credit Card Platform
             </span>
           </h2>
-          <p className="mt-0.5 sm:mt-3 text-[11px] xs:text-xs sm:text-sm lg:text-base text-slate-400 font-normal leading-relaxed max-w-xs xs:max-w-sm sm:max-w-md">
+          <p className="mt-1 sm:mt-3 text-[11px] xs:text-xs sm:text-sm lg:text-base text-slate-400 font-normal leading-relaxed max-w-xs xs:max-w-sm sm:max-w-md">
             Turn your Cikka Points into rewards you actually want.
           </p>
-          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-2 sm:mt-5 w-full max-w-[210px] xs:max-w-[240px] sm:max-w-[270px] lg:max-w-[295px]">
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mt-2.5 sm:mt-5 w-full max-w-[220px] xs:max-w-[248px] sm:max-w-[270px] lg:max-w-[295px]">
             {/* Box 1: Redeem Points */}
-            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/90 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-xl group transition-all cursor-pointer">
+            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/95 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-sm sm:backdrop-blur-xl group transition-all cursor-pointer">
               <Gift className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-4.5 sm:h-4.5 text-white group-hover:scale-110 transition-transform stroke-[1.75]" />
               <p className="font-semibold text-white text-[9px] xs:text-[10px] sm:text-[11px] md:text-[11.5px] mt-1 sm:mt-1.5 leading-tight">
                 Redeem Points
@@ -407,7 +435,7 @@ function UnifiedPhoneShowcase() {
             </div>
 
             {/* Box 2: Real Products */}
-            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/90 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-xl group transition-all cursor-pointer">
+            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/95 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-sm sm:backdrop-blur-xl group transition-all cursor-pointer">
               <Sparkles className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-4.5 sm:h-4.5 text-white group-hover:scale-110 transition-transform stroke-[1.75]" />
               <p className="font-semibold text-white text-[9px] xs:text-[10px] sm:text-[11px] md:text-[11.5px] mt-1 sm:mt-1.5 leading-tight">
                 Real Products
@@ -415,7 +443,7 @@ function UnifiedPhoneShowcase() {
             </div>
 
             {/* Box 3: Selective Rewards */}
-            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/90 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-xl group transition-all cursor-pointer">
+            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/95 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-sm sm:backdrop-blur-xl group transition-all cursor-pointer">
               <Trophy className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-4.5 sm:h-4.5 text-white group-hover:scale-110 transition-transform stroke-[1.75]" />
               <p className="font-semibold text-white text-[9px] xs:text-[10px] sm:text-[11px] md:text-[11.5px] mt-1 sm:mt-1.5 leading-tight">
                 Selective Rewards
@@ -423,7 +451,7 @@ function UnifiedPhoneShowcase() {
             </div>
 
             {/* Box 4: Never Expired */}
-            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/90 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-xl group transition-all cursor-pointer">
+            <div className="rounded-xl sm:rounded-2xl bg-[#0c0c14]/95 border border-white/10 hover:border-white/20 p-2 xs:p-2.5 sm:p-3 flex flex-col items-center text-center shadow-md backdrop-blur-sm sm:backdrop-blur-xl group transition-all cursor-pointer">
               <History className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-4.5 sm:h-4.5 text-white group-hover:scale-110 transition-transform stroke-[1.75]" />
               <p className="font-semibold text-white text-[9px] xs:text-[10px] sm:text-[11px] md:text-[11.5px] mt-1 sm:mt-1.5 leading-tight">
                 Never Expired
@@ -444,7 +472,7 @@ function UnifiedPhoneShowcase() {
           }}
           className="absolute
             left-0 right-0 mx-auto lg:left-auto lg:right-14 xl:right-24 2xl:right-36
-            bottom-20 xs:bottom-24 sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[50%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[95%] xs:max-w-[420px] sm:max-w-[520px] lg:max-w-xl xl:max-w-2xl
             flex flex-col justify-center items-center lg:items-end
             text-center lg:text-right px-2 lg:px-0 will-change-transform"
@@ -453,7 +481,7 @@ function UnifiedPhoneShowcase() {
           <div className="absolute -left-20 -top-24 w-80 h-80 bg-fuchsia-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
           <div className="w-full flex flex-col items-center lg:items-end">
-            <h2 className="font-sans font-bold tracking-tight leading-[1.08] text-3xl xs:text-4xl sm:text-5xl lg:text-[4.2rem] xl:text-[4.6rem] text-center lg:text-right pb-1 overflow-visible">
+            <h2 className="font-sans font-bold tracking-tight leading-[1.08] text-2xl xs:text-3xl sm:text-5xl lg:text-[4.2rem] xl:text-[4.6rem] text-center lg:text-right pb-1 overflow-visible">
               <span className="block bg-gradient-to-r from-[#ffe4e6] via-[#fbcfe8] to-[#f472b6] bg-clip-text text-transparent pb-0.5">
                 Smart
               </span>
@@ -462,14 +490,14 @@ function UnifiedPhoneShowcase() {
               </span>
             </h2>
 
-            <p className="mt-3 sm:mt-5 text-xs xs:text-sm sm:text-base lg:text-[18px] text-slate-300/80 font-normal leading-relaxed text-center lg:text-right max-w-sm sm:max-w-md lg:max-w-xl">
+            <p className="mt-2 sm:mt-5 text-[11.5px] xs:text-xs sm:text-base lg:text-[18px] text-slate-300/80 font-normal leading-relaxed text-center lg:text-right max-w-sm sm:max-w-md lg:max-w-xl">
               Everything you need, one tap away. Pay bills, track orders,{" "}
               <span className="inline lg:block">and stay ahead with smart reminders.</span>
             </p>
 
-            <div className="grid grid-cols-3 gap-2 xs:gap-3 sm:gap-4 mt-5 sm:mt-8 w-full max-w-[320px] xs:max-w-[360px] sm:max-w-[440px] lg:max-w-[490px]">
+            <div className="grid grid-cols-3 gap-2 xs:gap-3 sm:gap-4 mt-3.5 sm:mt-8 w-full max-w-[320px] xs:max-w-[360px] sm:max-w-[440px] lg:max-w-[490px]">
               {/* Card 1: One-Click Orders */}
-              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl group transition-all">
+              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:backdrop-blur-xl group transition-all">
                 <ShoppingBagNavIcon className="w-6 h-6 xs:w-6.5 xs:h-6.5 sm:w-7 sm:h-7 mb-2 sm:mb-3 group-hover:scale-110 transition-transform" />
                 <h3 className="font-bold text-white text-[11px] xs:text-xs sm:text-sm lg:text-[15px] leading-tight">
                   One-Click
@@ -482,7 +510,7 @@ function UnifiedPhoneShowcase() {
               </div>
 
               {/* Card 2: One-Click Payments */}
-              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl group transition-all">
+              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:backdrop-blur-xl group transition-all">
                 <CardLightningNavIcon className="w-6 h-6 xs:w-6.5 xs:h-6.5 sm:w-7 sm:h-7 mb-2 sm:mb-3 group-hover:scale-110 transition-transform" />
                 <h3 className="font-bold text-white text-[11px] xs:text-xs sm:text-sm lg:text-[15px] leading-tight">
                   One-Click
@@ -495,7 +523,7 @@ function UnifiedPhoneShowcase() {
               </div>
 
               {/* Card 3: Smart Reminders */}
-              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl group transition-all">
+              <div className="rounded-2xl sm:rounded-[22px] bg-[#0c0d16]/95 border border-white/[0.08] hover:border-white/20 p-2.5 xs:p-3 sm:p-5 flex flex-col items-center text-center shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:backdrop-blur-xl group transition-all">
                 <BellClockNavIcon className="w-6 h-6 xs:w-6.5 xs:h-6.5 sm:w-7 sm:h-7 mb-2 sm:mb-3 group-hover:scale-110 transition-transform" />
                 <h3 className="font-bold text-white text-[11px] xs:text-xs sm:text-sm lg:text-[15px] leading-tight">
                   Smart
@@ -978,95 +1006,95 @@ function LightContinuation() {
 
           <div className="px-6 sm:px-12 md:px-16">
             <div className="max-w-6xl mx-auto space-y-24 sm:space-y-32">
-            {/* LOGO MARQUEE STRIP */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center pb-12 border-b border-slate-200"
-            >
-              <p className="text-sm font-semibold text-slate-700 tracking-wide mb-8 select-none">
-                Built with Industry lead to serve Best
-              </p>
-              {/* Infinite Single-Line Marquee with Edge Fade Masks */}
-              <div
-                className="overflow-hidden relative w-full flex select-none py-3"
-                style={{
-                  maskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-                  WebkitMaskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-                }}
+              {/* LOGO MARQUEE STRIP */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="text-center pb-12 border-b border-slate-200"
               >
-                <div className="flex whitespace-nowrap will-change-transform animate-marquee">
-                  <div className="flex items-center gap-14 sm:gap-20 md:gap-24 shrink-0 pr-14 sm:pr-20 md:pr-24">
-                    <span className="font-extrabold text-base sm:text-lg md:text-xl tracking-wider uppercase font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      AXIS BANK
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      setu.
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      shipway
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      InstantPay
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Razorpay
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      route mobile
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer lowercase">
-                      airtel
-                    </span>
-                    <span className="font-semibold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Google
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Hubble Money
-                    </span>
-                  </div>
+                <p className="text-sm font-semibold text-slate-700 tracking-wide mb-8 select-none">
+                  Built with Industry lead to serve Best
+                </p>
+                {/* Infinite Single-Line Marquee with Edge Fade Masks */}
+                <div
+                  className="overflow-hidden relative w-full flex select-none py-3"
+                  style={{
+                    maskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+                    WebkitMaskImage: "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+                  }}
+                >
+                  <div className="flex whitespace-nowrap will-change-transform animate-marquee">
+                    <div className="flex items-center gap-14 sm:gap-20 md:gap-24 shrink-0 pr-14 sm:pr-20 md:pr-24">
+                      <span className="font-extrabold text-base sm:text-lg md:text-xl tracking-wider uppercase font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        AXIS BANK
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        setu.
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        shipway
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        InstantPay
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Razorpay
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        route mobile
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer lowercase">
+                        airtel
+                      </span>
+                      <span className="font-semibold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Google
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Hubble Money
+                      </span>
+                    </div>
 
-                  {/* Duplicated track for seamless infinite looping */}
-                  <div className="flex items-center gap-14 sm:gap-20 md:gap-24 shrink-0 pr-14 sm:pr-20 md:pr-24" aria-hidden="true">
-                    <span className="font-extrabold text-base sm:text-lg md:text-xl tracking-wider uppercase font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      AXIS BANK
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      setu.
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      shipway
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      InstantPay
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Razorpay
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      route mobile
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer lowercase">
-                      airtel
-                    </span>
-                    <span className="font-semibold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Google
-                    </span>
-                    <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
-                      Hubble Money
-                    </span>
+                    {/* Duplicated track for seamless infinite looping */}
+                    <div className="flex items-center gap-14 sm:gap-20 md:gap-24 shrink-0 pr-14 sm:pr-20 md:pr-24" aria-hidden="true">
+                      <span className="font-extrabold text-base sm:text-lg md:text-xl tracking-wider uppercase font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        AXIS BANK
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        setu.
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        shipway
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        InstantPay
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Razorpay
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        route mobile
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer lowercase">
+                        airtel
+                      </span>
+                      <span className="font-semibold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Google
+                      </span>
+                      <span className="font-bold text-base sm:text-lg md:text-xl tracking-tight font-sans bg-gradient-to-r from-slate-500 via-slate-700 to-slate-500 bg-clip-text text-transparent hover:from-slate-700 hover:via-slate-900 hover:to-slate-700 transition-all cursor-pointer">
+                        Hubble Money
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* SECTION 1: WE SIMPLIFY THE WAY YOU PAY */}
-            <SimplifyPaySection />
+              {/* SECTION 1: WE SIMPLIFY THE WAY YOU PAY */}
+              <SimplifyPaySection />
 
-            {/* SECTION 2: GAIN WEEKLY REVENUE INSIGHTS BENTO GRID */}
-            <RevenueInsightsBentoSection />
+              {/* SECTION 2: GAIN WEEKLY REVENUE INSIGHTS BENTO GRID */}
+              <RevenueInsightsBentoSection />
             </div>
           </div>
 
