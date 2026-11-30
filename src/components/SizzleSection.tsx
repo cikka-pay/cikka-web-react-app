@@ -14,7 +14,7 @@ export function SizzleSection() {
         scrollTrigger: {
           trigger: root.current as HTMLElement,
           start: "top top",
-          end: isMobile ? "+=110%" : "+=180%",
+          end: isMobile ? "+=75%" : "+=180%",
           scrub: 0.3,
           pin: true,
           anticipatePin: 1,
@@ -30,13 +30,13 @@ export function SizzleSection() {
           {
             opacity: 0,
             scale: 0.86,
-            filter: isMobile ? "blur(4px)" : "blur(14px)",
-            willChange: "transform, opacity, filter",
+            ...(isMobile ? {} : { filter: "blur(14px)" }),
+            willChange: "transform, opacity",
           },
           {
             opacity: 1,
             scale: 1,
-            filter: "blur(0px)",
+            ...(isMobile ? {} : { filter: "blur(0px)" }),
             duration: 1,
             ease: "power1.out",
           },
@@ -46,7 +46,7 @@ export function SizzleSection() {
           {
             opacity: 0,
             scale: 1.14,
-            filter: isMobile ? "blur(4px)" : "blur(14px)",
+            ...(isMobile ? {} : { filter: "blur(14px)" }),
             duration: 0.8,
             ease: "power1.in",
           },

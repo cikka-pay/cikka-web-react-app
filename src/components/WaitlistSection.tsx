@@ -583,7 +583,7 @@ export function WaitlistSection() {
             }}
             className="pointer-events-none absolute inset-0 z-0"
           >
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] sm:w-[950px] md:w-[1150px] h-[540px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14)_0%,rgba(147,51,234,0.09)_40%,transparent_75%)] blur-[100px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] sm:w-[950px] md:w-[1150px] h-[540px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.14)_0%,rgba(147,51,234,0.09)_40%,transparent_75%)] blur-[40px] sm:blur-[100px]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,#0c0d12_85%)]" />
           </motion.div>
 
