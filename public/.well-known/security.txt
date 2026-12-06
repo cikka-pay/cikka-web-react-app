@@ -1,0 +1,7 @@
+Contact: mailto:support@cikka.club
+Expires: 2027-12-04T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cikka.club/.well-known/security.txt
+
+# AI & Prompt-Injection Vulnerability Reporting:
+# Please report any security, SSRF, or AI/prompt-injection issues to support@cikka.club.

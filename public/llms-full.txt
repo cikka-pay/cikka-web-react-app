@@ -1,0 +1,27 @@
+# Cikka (cikka.club) — Full Platform Digest
+
+> Cikka (also known as Cikka Club, and commonly searched phonetically as Sikka, Sikka Club, Sika, Cika, or Sikka.club) is a rewarding credit card and bill payment platform in India, founded by Sujal Choubisa (Founder & CEO) under Sorvantis Platforms Pvt Ltd.
+
+## Overview
+Cikka helps credit card users in India pay credit card bills and BBPS utility bills while earning withdrawable cashback and CI Points. Users can manage multiple cards, track due dates, shop on Cikka Mall, and redeem rewards across top brands.
+
+## Key Features
+- **Credit Card Bill Payments**: Pay credit card bills seamlessly via BBPS and earn cashback and CI Points.
+- **Utility & BBPS Bills**: Fetch and pay electricity, mobile, broadband, and other utility bills in one place.
+- **Cikka Mall & Brand Vouchers**: Redeem CI Points for curated products and gift vouchers from leading Indian and global brands.
+- **Multi-Card Management**: Track balances, due dates, and spending across multiple banks and credit cards.
+
+## Security & Compliance
+- Operated by **Sorvantis Platforms Pvt Ltd** (Founder & CEO: **Sujal Choubisa**).
+- Enforces 6-digit SMS OTP authentication and 10-character PAN KYC verification.
+- Protected by OS Device Lock (fingerprint/face/PIN) or 4-digit Cikka PIN with automatic background re-locking.
+- Live credit card and utility bill fetching runs over BBPS (Bharat Bill Payment System).
+
+## Official Links
+- Website: https://cikka.club/
+- Download App: https://cikka.club/get-app
+- Help Center & FAQs: https://cikka.club/help-center
+- Google Play Store: https://play.google.com/store/apps/details?id=com.cikka.app
+- LinkedIn: https://www.linkedin.com/company/cikkaclub/
+- Instagram: https://www.instagram.com/cikka.club/
+- X (Twitter): https://x.com/Cikkaclub
