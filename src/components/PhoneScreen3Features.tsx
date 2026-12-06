@@ -10,8 +10,7 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
     <div
       className="relative w-full h-full flex flex-col justify-start select-none overflow-hidden text-left"
       style={{
-        background:
-          "radial-gradient(circle at 80% 8%, rgba(192,132,252,0.25) 0%, transparent 55%), linear-gradient(180deg, #3d1a6c 0%, #29104c 32%, #140728 65%, #07030e 100%)",
+        background: "linear-gradient(180deg, #0d0d12 0%, #09090d 100%)",
       }}
     >
       <style>{`
@@ -93,9 +92,8 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
             </div>
 
             <div className="relative w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 shrink-0 flex items-center justify-center ml-2">
-              <div className="ripple-ring absolute inset-0 rounded-full border-[1.2px] border-white/40 pointer-events-none" />
-              <button className="tap-btn-anim w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 rounded-full bg-white flex items-center justify-center shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer border-none p-0">
-                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#07070a] stroke-[2.4]" />
+              <button className="w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer p-0">
+                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white stroke-[2.2]" />
               </button>
             </div>
           </div>
@@ -124,7 +122,7 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
             </p>
           </div>
 
-          <div className="flex items-center justify-between p-2 sm:p-2.5 bg-white/[0.06] border border-white/[0.08] rounded-[13px] sm:rounded-[15px] mb-1 shadow-sm">
+          <div className="flex items-center justify-between p-2 sm:p-2.5 bg-white/[0.04] border border-white/[0.08] rounded-[13px] sm:rounded-[15px] mb-1 shadow-sm">
             <div>
               <p className="text-[7.5px] sm:text-[8px] text-white/45 uppercase tracking-[0.06em] font-semibold m-0">
                 HDFC Regalia · Bill Due
@@ -135,9 +133,9 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
             </div>
 
             <div className="relative">
-              <div className="ripple-ring absolute -inset-[2px] rounded-[9px] border-[1.2px] border-white/40 pointer-events-none" />
-              <button className="tap-btn-anim px-3 sm:px-3.5 py-1.2 sm:py-1.5 rounded-[8px] sm:rounded-[9px] bg-white text-[#07070a] text-[9px] sm:text-[9.5px] font-bold tracking-[0.02em] shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer border-none">
-                Pay Now
+              <button className="px-3 sm:px-3.5 py-1.2 sm:py-1.5 rounded-full bg-white text-[#07070a] text-[9px] sm:text-[9.5px] font-bold tracking-[0.02em] shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer border-none flex items-center gap-1">
+                <span>Pay Now</span>
+                <ArrowRight className="w-2.5 h-2.5 stroke-[2.5]" />
               </button>
             </div>
           </div>
@@ -166,9 +164,9 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
             </p>
           </div>
 
-          <div className="flex items-start gap-2 p-2 sm:p-2.5 bg-white/[0.06] border border-white/[0.08] rounded-[13px] sm:rounded-[15px] shadow-sm">
-            <div className="relative w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[9px] bg-white/[0.08] flex items-center justify-center shrink-0">
-              <Bell className="bell-anim w-3.5 h-3.5 sm:w-4 sm:h-4 text-white stroke-[1.8]" />
+          <div className="flex items-start gap-2 p-2 sm:p-2.5 bg-white/[0.04] border border-white/[0.08] rounded-[13px] sm:rounded-[15px] shadow-sm">
+            <div className="relative w-7.5 h-7.5 sm:w-8 sm:h-8 rounded-[8px] sm:rounded-[9px] bg-purple-500/15 border border-purple-400/20 flex items-center justify-center shrink-0">
+              <Bell className="bell-anim w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-300 stroke-[1.8]" />
               <div className="dot-blink absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-white border border-[#07070a]" />
             </div>
 
