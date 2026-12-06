@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "baseUrl": "https://cikka.club",
+  "urls": [
+    { "loc": "https://cikka.club/", "priority": 1.0 },
+    { "loc": "https://cikka.club/get-app", "priority": 0.9 },
+    { "loc": "https://cikka.club/help-center", "priority": 0.8 },
+    { "loc": "https://cikka.club/llms.txt", "priority": 0.7 },
+    { "loc": "https://cikka.club/llms-full.txt", "priority": 0.7 },
+    { "loc": "https://cikka.club/index.md", "priority": 0.7 }
+  ]
+}

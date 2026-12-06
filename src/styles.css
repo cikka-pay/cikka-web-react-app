@@ -60,13 +60,23 @@
 }
 
 @keyframes orbit-spin-cw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes orbit-spin-ccw {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .animate-orbit-cw {
@@ -93,6 +103,7 @@
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   100% {
     transform: translate3d(-50%, 0, 0);
   }
@@ -126,10 +137,13 @@ html {
 }
 
 @media (max-width: 768px) {
-  html, body {
+
+  html,
+  body {
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
+
   * {
     -webkit-tap-highlight-color: transparent;
   }

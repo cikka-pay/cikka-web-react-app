@@ -1,0 +1,10 @@
+{
+  "version": "0.91",
+  "name": "cikka.club",
+  "description": "Cikka (cikka.club) is a credit card rewards and BBPS bill payment platform in India operated by Sorvantis Platforms Pvt Ltd.",
+  "llmstxt": "https://cikka.club/llms.txt",
+  "llmsfulltxt": "https://cikka.club/llms-full.txt",
+  "sitemap": "https://cikka.club/.well-known/sitemap.json",
+  "security": "https://cikka.club/.well-known/security.txt",
+  "auth": "https://cikka.club/auth.md"
+}

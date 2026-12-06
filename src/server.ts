@@ -44,25 +44,89 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+const MARKDOWN_HOMEPAGE = `# Cikka (cikka.club)
+
+> Cikka (Cikka Club) is India's rewarding credit card and BBPS bill payment platform, operated by Sorvantis Platforms Pvt Ltd (Founder & CEO: Sujal Choubisa).
+
+## What You Can Do on Cikka
+- **Pay Credit Card Bills**: Settle credit card bills with instant BBPS fetching and earn withdrawable cashback and CI Points.
+- **Pay Utility Bills**: Fetch and pay electricity, mobile, broadband, and other BBPS utility bills.
+- **Shop & Redeem**: Redeem CI Points on Cikka Mall and for brand gift vouchers.
+- **Manage Cards**: Track multiple credit cards, due dates, and rewards in one place.
+
+## Official Links
+- [Homepage](https://cikka.club/)
+- [Download App](https://cikka.club/get-app)
+- [Help Center & FAQs](https://cikka.club/help-center)
+- [LLM Index](https://cikka.club/llms.txt)
+- [Full LLM Digest](https://cikka.club/llms-full.txt)
+`;
+
+function applyReadinessHeaders(headers: Headers, pathname: string, isVercelPreview: boolean) {
+  headers.set(
+    "Link",
+    '<https://cikka.club/llms.txt>; rel="alternate"; type="text/markdown", <https://cikka.club/.well-known/ard.json>; rel="service-meta"; type="application/json"',
+  );
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "SAMEORIGIN");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  headers.set("RateLimit-Limit", "60");
+  headers.set("RateLimit-Remaining", "59");
+  headers.set("RateLimit-Reset", "60");
+  headers.append("Vary", "Accept");
+
+  if (
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/llms.txt" ||
+    pathname === "/llms-full.txt" ||
+    pathname === "/index.md" ||
+    pathname === "/auth.md" ||
+    pathname === "/agents.txt"
+  ) {
+    headers.set("Access-Control-Allow-Origin", "*");
+  }
+
+  if (isVercelPreview) {
+    headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
-
+      const url = new URL(request.url);
       const host = request.headers.get("host")?.toLowerCase() ?? "";
-      if (host.endsWith(".vercel.app")) {
-        const headers = new Headers(normalized.headers);
-        headers.set("X-Robots-Tag", "noindex, nofollow");
-        return new Response(normalized.body, {
-          status: normalized.status,
-          statusText: normalized.statusText,
+      const isVercelPreview = host.endsWith(".vercel.app");
+      const accept = request.headers.get("accept")?.toLowerCase() ?? "";
+
+      if (
+        (request.method === "GET" || request.method === "HEAD") &&
+        accept.includes("text/markdown") &&
+        !url.pathname.startsWith("/assets/") &&
+        !url.pathname.startsWith("/.well-known/")
+      ) {
+        const headers = new Headers({
+          "content-type": "text/markdown; charset=utf-8",
+        });
+        applyReadinessHeaders(headers, url.pathname, isVercelPreview);
+        return new Response(request.method === "HEAD" ? null : MARKDOWN_HOMEPAGE, {
+          status: 200,
           headers,
         });
       }
 
-      return normalized;
+      const handler = await getServerEntry();
+      const response = await handler.fetch(request, env, ctx);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+
+      const headers = new Headers(normalized.headers);
+      applyReadinessHeaders(headers, url.pathname, isVercelPreview);
+      return new Response(normalized.body, {
+        status: normalized.status,
+        statusText: normalized.statusText,
+        headers,
+      });
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
