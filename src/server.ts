@@ -103,11 +103,13 @@ export default {
       if (
         (request.method === "GET" || request.method === "HEAD") &&
         accept.includes("text/markdown") &&
+        !accept.includes("text/html") &&
         !url.pathname.startsWith("/assets/") &&
         !url.pathname.startsWith("/.well-known/")
       ) {
         const headers = new Headers({
           "content-type": "text/markdown; charset=utf-8",
+          "cache-control": "private, no-store",
         });
         applyReadinessHeaders(headers, url.pathname, isVercelPreview);
         return new Response(request.method === "HEAD" ? null : MARKDOWN_HOMEPAGE, {
