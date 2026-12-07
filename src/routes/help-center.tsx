@@ -688,6 +688,13 @@ function HelpCenterPage() {
               ))}
             </div>
           )}
+
+          {/* Regulatory & BBPS Disclosure */}
+          <div className="mt-14 pt-6 border-t border-white/10">
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-3xl">
+              Sorvantis Platforms Private Limited (operating as Cikka) is an authorized Agent Institution on the NPCI Bharat Connect (formerly BBPS) network, onboarded in partnership with Axis Bank as our Customer Operating Unit (COU). This enables us to offer secure, instant, and compliant bill payment services across India.
+            </p>
+          </div>
         </section>
       </main>
 

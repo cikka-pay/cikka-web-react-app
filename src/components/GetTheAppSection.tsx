@@ -129,7 +129,7 @@ export function GetTheAppSection() {
         </h2>
 
         <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-slate-600 font-normal leading-relaxed max-w-md text-center">
-          Fast, secure, and borderless payments—
+          Fast, secure, and effortless payments—
           <br className="hidden sm:inline" />
           powered by Cikka.
         </p>
