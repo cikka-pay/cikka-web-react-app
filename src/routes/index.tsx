@@ -409,7 +409,7 @@ function UnifiedPhoneShowcase() {
           }}
           className="absolute
             left-0 right-0 mx-auto lg:left-14 xl:left-24 2xl:left-36 lg:right-auto
-            top-[50%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[94%] xs:max-w-[390px] sm:max-w-[460px] lg:max-w-md xl:max-w-lg
             flex flex-col justify-center items-center lg:items-start
             text-center lg:text-left px-2 lg:px-0 will-change-transform"
@@ -472,7 +472,7 @@ function UnifiedPhoneShowcase() {
           }}
           className="absolute
             left-0 right-0 mx-auto lg:left-auto lg:right-14 xl:right-24 2xl:right-36
-            top-[50%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[95%] xs:max-w-[420px] sm:max-w-[520px] lg:max-w-xl xl:max-w-2xl
             flex flex-col justify-center items-center lg:items-end
             text-center lg:text-right px-2 lg:px-0 will-change-transform"
