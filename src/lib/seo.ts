@@ -37,7 +37,7 @@ export const SEO_CONFIG = {
   routes: {
     home: {
       path: "/",
-      title: "Cikka — Best Credit Card Rewards, Cashback & Bill Payment App India",
+      title: "CIKKA. not just a few. everyone gets it.",
       description:
         "Cikka (Cikka Club) by Sorvantis Platforms Pvt Ltd is India's rewarding credit card and bill payment platform. Pay credit card & BBPS utility bills, maximize reward points, and earn cashback on shopping, UPI, dining, and travel.",
       keywords:
