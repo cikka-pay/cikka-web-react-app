@@ -78,7 +78,7 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
       {
         question: "Where are electricity, recharge, FASTag, gas, loan, and tax payments?",
         solution:
-          "Open the Pay tab and tap the service tile directly (Electricity, Mobile Recharge, DTH, FASTag, Piped Gas, Water, Cylinder, Cable TV, Insurance, Loans, Taxes, GST).",
+          "Open the Pay tab and tap the service tile directly (Credit Card, Electricity, FASTag, or Loan EMI Payments).",
       },
       {
         question: "Why didn't my bill details load during fetch?",
@@ -139,7 +139,7 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
           "Preview/demo items aren't live seller inventory; remove them inside Your Bag so only live verified products proceed to Razorpay checkout.",
       },
       {
-        question: "How do I apply Cikka Wallet Cashback or pick Express 2-Day delivery?",
+        question: "How do I apply Rewards Wallet Cashback or pick Express 2-Day delivery?",
         solution:
           "Open Your Bag or Checkout, toggle Use Cashback (up to 20%, max ₹200 per order), and select Standard (FREE) or Express (₹50).",
       },
@@ -187,16 +187,16 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
   {
     id: "rewards-wallet",
     number: "6",
-    title: "Rewards Wallet, Cikka Wallet & Brand Vouchers",
-    shortTitle: "Rewards & Wallet",
-    cardDescription: "CI Points, Cashback withdrawals, gift cards, and Rewards Store.",
+    title: "Rewards Wallet & Brand Vouchers",
+    shortTitle: "Rewards Wallet",
+    cardDescription: "CI Points, Rewards Wallet Cashback, gift cards, and Rewards Store.",
     items: [
       {
         question:
           "Where can I check my CI Points balance (Rewards Wallet) and Cashback balance (Rewards Wallet)?",
         notes: [
           "In the Rewards Wallet: Available balance (total).",
-          "In the Rewards Store: Total withdrawn amount.",
+          "In the Rewards Store: Total redeemed amount.",
         ],
         solution:
           "Open Wallet to switch between Cashback (₹) and CI Points balances along with transaction history.",
@@ -207,9 +207,9 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
           "Open CI Rewards Ledger (or the Ledger tab inside Wallet) for a complete chronological log of credits and redemptions.",
       },
       {
-        question: "How do I withdraw Cashback to my bank account?",
+        question: "How do I claim Rewards Wallet Cashback & CI Points?",
         solution:
-          "Open Wallet -> tap Withdraw! -> pick an amount (up to ₹25,000 per request) -> confirm transfer to your linked bank account.",
+          "All Cashback and CI Points earned on Cikka Pay and Cikka Mall go directly into your Rewards Wallet and can be claimed into your main Cikka account (not a bank account) subject to return and cancellation rules. Cashback is redeemable only on Cikka Mall product purchases (not bill payments), and CI Points can be used for free-of-cost products on Cikka Mall or brand coupons & vouchers on the Rewards Store.",
       },
       {
         question: "Why haven't my Cashback or CI Points credited yet after paying?",

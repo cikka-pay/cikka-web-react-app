@@ -111,7 +111,7 @@ const POPULAR_SUGGESTIONS: SearchSuggestion[] = [
     question: "My UPI/card amount was debited, but status is Pending — how do I check?",
   },
   { categoryId: "orders-returns", question: "How do I track my Cikka Mall or Rewards order?" },
-  { categoryId: "rewards-wallet", question: "How do I withdraw Cashback to my bank account?" },
+  { categoryId: "rewards-wallet", question: "How do I claim Rewards Wallet Cashback & CI Points?" },
 ];
 
 interface QuickfindCardProps {
