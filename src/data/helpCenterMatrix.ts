@@ -51,6 +51,11 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
         solution:
           "For security, Cikka hides balances in the app switcher and re-locks automatically after 4+ seconds in the background.",
       },
+      {
+        question: "Can I change my registered mobile number?",
+        solution:
+          "No, changing your registered mobile number is not possible once your account is created because it is permanently tied to your financial identity, KYC/PAN verification, and BBPS card linking. Please create a new account with your new number or raise a Support Desk ticket for assistance.",
+      },
     ],
   },
   {
@@ -256,6 +261,11 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
         question: "How do I raise a complaint if my issue is still unresolved?",
         solution:
           "Open Support Desk to submit a ticket with your Category, Order ID, or Transaction ID, and track replies under closed/active tickets.",
+      },
+      {
+        question: "How do I apply to sell on Cikka Mall (Merchant Onboarding)?",
+        solution:
+          "You need a valid Indian GSTIN, an active business bank account, and a quality product catalog. Apply on our partner portal at seller.cikka.club or reach out to our team at business@cikka.club.",
       },
     ],
   },
