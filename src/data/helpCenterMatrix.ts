@@ -76,7 +76,7 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
           "Open Cikka Pay or tap any utility category tile, select your biller, and enter your consumer/card number to fetch live dues and due date.",
       },
       {
-        question: "Where are electricity, recharge, FASTag, gas, loan, and tax payments?",
+        question: "Where are Credit Card, Electricity, FASTag, and Loan EMI payments?",
         solution:
           "Open the Pay tab and tap the service tile directly (Credit Card, Electricity, FASTag, or Loan EMI Payments).",
       },
@@ -181,6 +181,11 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
         question: "Where do I rate a product or read verified customer reviews?",
         solution:
           "Open any product -> tap See all reviews -> Write a Review, or rate directly from your delivered order card in Orders.",
+      },
+      {
+        question: "Do I get a GST invoice for my Cikka Mall order, or where can I check it on paper?",
+        solution:
+          "Cikka does not provide GST invoices. You can check and keep your order details on paper via Monthly Statements (Home -> Statements or Profile -> Statements & Payment Receipts) or through a particular card's Statement inside the Cikka Pay tab.",
       },
     ],
   },
