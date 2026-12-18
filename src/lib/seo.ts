@@ -44,6 +44,8 @@ export const SEO_CONFIG = {
       title: "CIKKA. not just a few. everyone gets it.",
       description:
         "Cikka (Cikka Club) by Sorvantis Platforms Pvt Ltd is India's rewarding credit card and bill payment platform. Pay credit card & BBPS utility bills, maximize reward points, and earn cashback on shopping, UPI, dining, and travel.",
+      ogDescription:
+        "Rewarding credit card bills, shopping, dining & travel, all in one app.",
       keywords:
         "Cikka, Cikka Club, Sikka, Sikka Club, best credit card rewards app india, best credit card cashback app india, best app for credit card bill payment, credit card rewards platform india, credit card payment cashback app, maximize credit card rewards, credit card rewards optimization, best credit card for online shopping, best credit card for dining, best credit card for utility bills, best RuPay credit card for rewards, CIBIL score, Cikka Mall",
     },
@@ -75,16 +77,19 @@ export function buildRouteHeadMeta({
   path,
   title,
   description,
+  ogDescription,
   keywords,
   ogType = "website",
 }: {
   path: string;
   title: string;
   description: string;
+  ogDescription?: string;
   keywords?: string;
   ogType?: string;
 }) {
   const url = buildCanonicalUrl(path);
+  const socialDescription = ogDescription ?? description;
   return {
     meta: [
       { title },
@@ -92,7 +97,7 @@ export function buildRouteHeadMeta({
       { name: "keywords", content: keywords ?? SEO_CONFIG.defaultKeywords },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { property: "og:description", content: socialDescription },
       { property: "og:type", content: ogType },
       { property: "og:url", content: url },
       { property: "og:site_name", content: SITE_NAME },
@@ -106,7 +111,7 @@ export function buildRouteHeadMeta({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Cikkaclub" },
       { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
+      { name: "twitter:description", content: socialDescription },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
       { name: "twitter:image:alt", content: DEFAULT_OG_IMAGE_ALT },
     ],
