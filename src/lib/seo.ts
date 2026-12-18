@@ -11,7 +11,11 @@ export const SOCIAL_PROFILES = [
   PLAY_STORE_URL,
 ] as const;
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/Cikka_Logo.png`;
+export const ORGANIZATION_LOGO_URL = `${SITE_URL}/Cikka_Logo.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-hero.png`;
+export const DEFAULT_OG_IMAGE_WIDTH = "1200";
+export const DEFAULT_OG_IMAGE_HEIGHT = "630";
+export const DEFAULT_OG_IMAGE_ALT = "Cikka — We've Got You";
 
 /**
  * Central SEO configuration for all routes.
@@ -94,12 +98,17 @@ export function buildRouteHeadMeta({
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en_IN" },
       { property: "og:image", content: DEFAULT_OG_IMAGE },
-      { property: "og:image:alt", content: `${SITE_NAME} logo` },
+      { property: "og:image:secure_url", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: DEFAULT_OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: DEFAULT_OG_IMAGE_HEIGHT },
+      { property: "og:image:alt", content: DEFAULT_OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Cikkaclub" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: DEFAULT_OG_IMAGE },
+      { name: "twitter:image:alt", content: DEFAULT_OG_IMAGE_ALT },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -121,7 +130,7 @@ export function buildOrganizationJsonLd() {
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",
-      url: DEFAULT_OG_IMAGE,
+      url: ORGANIZATION_LOGO_URL,
     },
     sameAs: [...SOCIAL_PROFILES],
   };
