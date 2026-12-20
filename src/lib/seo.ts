@@ -57,13 +57,34 @@ export const SEO_CONFIG = {
       keywords:
         "Download Cikka app, Cikka Club app, Sikka app download, Sikka Club app, credit card platform app, bill payment platform India",
     },
+    privacy: {
+      path: "/privacy",
+      title: "Privacy Policy | Cikka",
+      description:
+        "How Cikka collects, uses, shares and protects your personal data, how long we keep it, and your rights under India's DPDP Act, including account and data deletion.",
+      keywords: "Cikka privacy policy, Cikka data protection, Cikka user data, Cikka DPDP",
+    },
+    terms: {
+      path: "/terms",
+      title: "Terms of Service | Cikka",
+      description:
+        "The terms for using the Cikka app and website: accounts, payments, Cikka Mall orders, CI Points rewards, refunds and cancellations, and your responsibilities.",
+      keywords: "Cikka terms of service, Cikka terms and conditions, Cikka refund policy, Cikka CI Points terms",
+    },
+    deleteAccount: {
+      path: "/delete-account",
+      title: "Delete Your Cikka Account | Cikka",
+      description:
+        "Request deletion of your Cikka account and personal data. Verify your mobile number, review what will be deleted and what is retained by law, and confirm. 14-day cancellation window.",
+      keywords: "delete Cikka account, Cikka account deletion, Cikka data deletion, Cikka privacy",
+    },
     helpCenter: {
       path: "/help-center",
-      title: "Cikka Help Center — Is Cikka Safe? FAQs, KYC, Bills & Cashback",
+      title: "Cikka Help Center — Is Cikka Safe? FAQs, Bills & Cashback",
       description:
-        "Official Cikka Help Center: learn how Cikka keeps your account safe with PAN KYC, Device Lock & PIN, live BBPS credit card bill fetching, UPI status, and cashback withdrawals.",
+        "Official Cikka Help Center: learn how Cikka keeps your account safe with OTP login, Device Lock & PIN, live BBPS credit card bill fetching, UPI status, and cashback withdrawals.",
       keywords:
-        "Cikka help center, is Cikka safe, is Cikka Club safe, is Cikka trustable, Cikka support, Cikka FAQ, Cikka PAN KYC, Cikka cashback withdrawal",
+        "Cikka help center, is Cikka safe, is Cikka Club safe, is Cikka trustable, Cikka support, Cikka FAQ, Cikka cashback withdrawal",
     },
   },
 } as const;

@@ -132,13 +132,15 @@ export function Footer() {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-slate-400 text-xs"
           >
-            <span className="hover:text-white cursor-pointer transition-colors">
-              Privacy &amp; Terms
-            </span>
+            <Link to="/privacy" className="hover:text-white cursor-pointer transition-colors">
+              Privacy Policy
+            </Link>
             <span className="text-slate-600" aria-hidden="true">
               •
             </span>
-            <span className="hover:text-white cursor-pointer transition-colors">Security</span>
+            <Link to="/terms" className="hover:text-white cursor-pointer transition-colors">
+              Terms
+            </Link>
             <span className="text-slate-600" aria-hidden="true">
               •
             </span>

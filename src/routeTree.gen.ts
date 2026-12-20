@@ -10,15 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as GetAppRouteImport } from './routes/get-app'
 import { Route as HelpCenterRouteImport } from './routes/help-center'
 import { Route as InviteChar123codeChar125RouteImport } from './routes/invite-{$code}'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DownloadRoute = DownloadRouteImport.update({
@@ -42,6 +50,16 @@ const InviteChar123codeChar125Route =
     path: '/invite-{$code}',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InviteCodeRoute = InviteCodeRouteImport.update({
   id: '/invite/$code',
   path: '/invite/$code',
@@ -50,62 +68,83 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/download': typeof DownloadRoute
   '/get-app': typeof GetAppRoute
   '/help-center': typeof HelpCenterRoute
   '/invite-{$code}': typeof InviteChar123codeChar125Route
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/download': typeof DownloadRoute
   '/get-app': typeof GetAppRoute
   '/help-center': typeof HelpCenterRoute
   '/invite-{$code}': typeof InviteChar123codeChar125Route
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/download': typeof DownloadRoute
   '/get-app': typeof GetAppRoute
   '/help-center': typeof HelpCenterRoute
   '/invite-{$code}': typeof InviteChar123codeChar125Route
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/delete-account'
     | '/download'
     | '/get-app'
     | '/help-center'
     | '/invite-{$code}'
+    | '/privacy'
+    | '/terms'
     | '/invite/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/delete-account'
     | '/download'
     | '/get-app'
     | '/help-center'
     | '/invite-{$code}'
+    | '/privacy'
+    | '/terms'
     | '/invite/$code'
   id:
     | '__root__'
     | '/'
+    | '/delete-account'
     | '/download'
     | '/get-app'
     | '/help-center'
     | '/invite-{$code}'
+    | '/privacy'
+    | '/terms'
     | '/invite/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   DownloadRoute: typeof DownloadRoute
   GetAppRoute: typeof GetAppRoute
   HelpCenterRoute: typeof HelpCenterRoute
   InviteChar123codeChar125Route: typeof InviteChar123codeChar125Route
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   InviteCodeRoute: typeof InviteCodeRoute
 }
 
@@ -116,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/download': {
@@ -146,6 +192,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteChar123codeChar125RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/invite/$code': {
       id: '/invite/$code'
       path: '/invite/$code'
@@ -158,10 +218,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   DownloadRoute: DownloadRoute,
   GetAppRoute: GetAppRoute,
   HelpCenterRoute: HelpCenterRoute,
   InviteChar123codeChar125Route: InviteChar123codeChar125Route,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   InviteCodeRoute: InviteCodeRoute,
 }
 export const routeTree = rootRouteImport

@@ -17,9 +17,9 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
   {
     id: "auth-kyc-security",
     number: "1",
-    title: "Auth, PAN KYC & Security Lock",
-    shortTitle: "Auth & KYC",
-    cardDescription: "OTP login, PAN KYC verification, Device Lock, and Cikka PIN setup.",
+    title: "Login & Security Lock",
+    shortTitle: "Login & Security",
+    cardDescription: "OTP login, Device Lock, and Cikka PIN setup.",
     items: [
       {
         question: "Where do I log in?",
@@ -30,16 +30,6 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
         question: "Why is my OTP not verifying?",
         solution:
           "Request a fresh 6-digit OTP on the OTP screen and ensure no extra spaces or stale codes are entered.",
-      },
-      {
-        question: "Where do I add my PAN card for KYC?",
-        solution:
-          "Go to the PAN step during onboarding (or check KYC status in Profile) and enter your valid 10-character PAN.",
-      },
-      {
-        question: "Why does it say my PAN format is invalid?",
-        solution:
-          "PAN must strictly match ABCDE1234F (5 uppercase letters + 4 digits + 1 uppercase letter, zero spaces).",
       },
       {
         question: "How do I set up or switch between Device Lock and Cikka PIN?",
@@ -54,7 +44,7 @@ export const SUPPORT_MATRIX_CATEGORIES: SupportMatrixCategory[] = [
       {
         question: "Can I change my registered mobile number?",
         solution:
-          "No, changing your registered mobile number is not possible once your account is created because it is permanently tied to your financial identity, KYC/PAN verification, and BBPS card linking. Please create a new account with your new number or raise a Support Desk ticket for assistance.",
+          "No, changing your registered mobile number is not possible once your account is created because it is permanently tied to your account, rewards and BBPS card linking. Please create a new account with your new number or raise a Support Desk ticket for assistance.",
       },
     ],
   },
