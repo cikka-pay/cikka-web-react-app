@@ -1,4 +1,4 @@
-export const SITE_URL = "https://cikka.club";
+export const SITE_URL = "https://www.cikka.club";
 export const SITE_NAME = "Cikka";
 export const LEGAL_NAME = "Sorvantis Platforms Pvt Ltd";
 export const PLAY_STORE_URL =

@@ -34,4 +34,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://cikka.club/sitemap.xml
+Sitemap: https://www.cikka.club/sitemap.xml

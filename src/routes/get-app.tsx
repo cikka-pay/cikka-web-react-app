@@ -44,7 +44,7 @@ export function GetAppPage() {
   const universalDownloadUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/get-app`
-      : "https://cikka.club/get-app";
+      : "https://www.cikka.club/get-app";
 
   useEffect(() => {
     QRCode.toString(
