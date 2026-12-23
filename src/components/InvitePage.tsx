@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SITE_NAME, SITE_URL } from "../lib/seo";
 
 /**
  * Referral invite landing page for links shared from the Cikka app:
@@ -129,7 +130,31 @@ export function InvitePage({ rawCode }: { rawCode: string | undefined }) {
   );
 }
 
-/** Invite pages are personal links — keep them out of search results. */
+const INVITE_OG_LOGO_URL = `${SITE_URL}/favicon-512.png`;
+
+/** Invite pages are personal links — keep them out of search results, with rich WhatsApp/social preview. */
 export const inviteHead = () => ({
-  meta: [{ title: "Join Cikka — Invite" }, { name: "robots", content: "noindex, nofollow" }],
+  meta: [
+    { title: "Join Cikka — Invite" },
+    { name: "robots", content: "noindex, nofollow" },
+    { property: "og:type", content: "website" },
+    { property: "og:site_name", content: SITE_NAME },
+    { property: "og:title", content: "You're invited to Cikka" },
+    {
+      property: "og:description",
+      content: "Join Cikka and get ₹50 cashback + 300 CI Points when you complete your profile.",
+    },
+    { property: "og:image", content: INVITE_OG_LOGO_URL },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "512" },
+    { property: "og:image:height", content: "512" },
+    { property: "og:image:alt", content: "Cikka Logo" },
+    { name: "twitter:card", content: "summary" },
+    { name: "twitter:title", content: "You're invited to Cikka" },
+    {
+      name: "twitter:description",
+      content: "Join Cikka and get ₹50 cashback + 300 CI Points when you complete your profile.",
+    },
+    { name: "twitter:image", content: INVITE_OG_LOGO_URL },
+  ],
 });

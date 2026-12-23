@@ -18,6 +18,8 @@ import { Route as InviteChar123codeChar125RouteImport } from './routes/invite-{$
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as InviteCodeRouteImport } from './routes/invite.$code'
+import { Route as MallIdRouteImport } from './routes/mall.$id'
+import { Route as RewardsProductIdRouteImport } from './routes/rewards.product.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,6 +67,16 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
   path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MallIdRoute = MallIdRouteImport.update({
+  id: '/mall/$id',
+  path: '/mall/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RewardsProductIdRoute = RewardsProductIdRouteImport.update({
+  id: '/rewards/product/$id',
+  path: '/rewards/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -76,6 +88,8 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
+  '/mall/$id': typeof MallIdRoute
+  '/rewards/product/$id': typeof RewardsProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -87,6 +101,8 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
+  '/mall/$id': typeof MallIdRoute
+  '/rewards/product/$id': typeof RewardsProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -99,6 +115,8 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/invite/$code': typeof InviteCodeRoute
+  '/mall/$id': typeof MallIdRoute
+  '/rewards/product/$id': typeof RewardsProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -112,6 +130,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/invite/$code'
+    | '/mall/$id'
+    | '/rewards/product/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -123,6 +143,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/invite/$code'
+    | '/mall/$id'
+    | '/rewards/product/$id'
   id:
     | '__root__'
     | '/'
@@ -134,6 +156,8 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/terms'
     | '/invite/$code'
+    | '/mall/$id'
+    | '/rewards/product/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -146,6 +170,8 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   InviteCodeRoute: typeof InviteCodeRoute
+  MallIdRoute: typeof MallIdRoute
+  RewardsProductIdRoute: typeof RewardsProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -213,6 +239,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mall/$id': {
+      id: '/mall/$id'
+      path: '/mall/$id'
+      fullPath: '/mall/$id'
+      preLoaderRoute: typeof MallIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rewards/product/$id': {
+      id: '/rewards/product/$id'
+      path: '/rewards/product/$id'
+      fullPath: '/rewards/product/$id'
+      preLoaderRoute: typeof RewardsProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -226,6 +266,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   InviteCodeRoute: InviteCodeRoute,
+  MallIdRoute: MallIdRoute,
+  RewardsProductIdRoute: RewardsProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
