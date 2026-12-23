@@ -36,7 +36,7 @@ export function createProductHead(isRewardStore: boolean) {
         : "Redeem with CI Points on Cikka Reward Store."
       : price
         ? `₹${Number(price).toLocaleString("en-IN")} on Cikka Mall — earn CI Points on every order.`
-        : "Shop credit card exclusives on Cikka Mall.";
+        : "Most Rewarding Shopping Platform";
 
     return {
       meta: [
