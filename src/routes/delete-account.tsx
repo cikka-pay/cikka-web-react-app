@@ -163,6 +163,27 @@ function DeleteAccountPage() {
           Verify your mobile number to review and request deletion of your account and personal data.
         </p>
 
+        <section className={`${card} mt-6`}>
+          <h2 className="font-semibold">How to delete your Cikka account</h2>
+          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
+            <li>Enter your registered mobile number below and tap <strong>Send OTP</strong>.</li>
+            <li>Enter the 6-digit OTP we send you and tap <strong>Verify</strong>.</li>
+            <li>Review what will be deleted and tap <strong>Continue to delete my account</strong>.</li>
+            <li>
+              Type <strong>DELETE</strong> and tap <strong>Permanently delete my account</strong>.
+            </li>
+          </ol>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Your account is locked at once and permanently deleted after 14 days. To cancel within those 14 days,
+            verify your number here again. If an order or return is still in progress, deletion happens after it is
+            complete.
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            You can also start this from the Help Center in the Cikka app: ask how to delete your account and tap
+            Delete my account.
+          </p>
+        </section>
+
         <div className={`${card} mt-6`} aria-live="polite">
           {error && (
             <p role="alert" className="mb-4 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-600">
@@ -282,9 +303,8 @@ function DeleteAccountPage() {
               <section>
                 <h2 className="font-semibold">What we are required to keep</h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Indian tax, payment and consumer laws require us to retain some records after deletion. They are
-                  kept in anonymised form and used only for legal, audit, fraud-prevention and dispute purposes:
-                  order and payment records and wallet transaction history.
+                  Some records are kept for as long as the law requires, only for tax, legal, fraud-prevention and
+                  dispute purposes. See the full list below.
                 </p>
               </section>
 
@@ -370,6 +390,36 @@ function DeleteAccountPage() {
             </div>
           )}
         </div>
+
+        <section className={`${card} mt-6 space-y-5`}>
+          <div>
+            <h2 className="font-semibold">Data that is deleted</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Deleted or erased when the 14 days end:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              <li>Profile: name, email, photo, date of birth, mobile and alternate numbers</li>
+              <li>PAN and Aadhaar details on your profile</li>
+              <li>Saved delivery addresses and saved cards</li>
+              <li>Vouchers and coupons</li>
+              <li>Notifications, push-notification tokens and app activity history</li>
+              <li>Referral code, and your name and number on product reviews</li>
+              <li>CI Points, cashback balance and pending rewards are forfeited</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-semibold">Data that is kept, and for how long</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Kept for the period required by applicable tax, accounting, payment and consumer-protection laws, and used
+              only for legal, audit, fraud-prevention and dispute purposes. Deletion of your account does not remove:
+            </p>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              <li>Order, return and refund records, including the name, contact details and delivery address on each order</li>
+              <li>Payment, bill-payment and rewards-ledger records</li>
+              <li>PAN verification (KYC) records</li>
+              <li>Support conversations, for as long as needed to resolve issues and meet legal obligations</li>
+              <li>Security and fraud-prevention records, for as long as needed to protect the platform and users</li>
+            </ul>
+          </div>
+        </section>
 
         <p className="mt-6 text-xs text-muted-foreground">
           Can't access your number? Email support@cikka.club from your registered email and we will help.
