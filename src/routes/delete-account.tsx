@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Cikka3DLogo } from "../components/Cikka3DLogo";
 import { buildBreadcrumbJsonLd, buildRouteHeadMeta, SEO_CONFIG } from "../lib/seo";
@@ -79,6 +79,14 @@ function DeleteAccountPage() {
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+
+  // Resend is locked for 30s after each OTP (the server also limits to 3 OTPs per 10 minutes).
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -101,6 +109,7 @@ function DeleteAccountPage() {
     void run(async () => {
       await api("/send-otp", { phone: fullPhone() });
       setOtp("");
+      setCooldown(30);
       setStep("otp");
     });
   };
@@ -191,7 +200,7 @@ function DeleteAccountPage() {
           {step === "otp" && (
             <form onSubmit={verifyOtp} className="space-y-4">
               <label className="block text-sm font-medium" htmlFor="otp">
-                Enter the 6-digit OTP sent to +91 ******{phone.slice(-4)}
+                Enter the 6-digit OTP sent to +91 ******{phone.slice(-4)}. It is valid for 10 minutes.
               </label>
               <input
                 id="otp"
@@ -206,8 +215,13 @@ function DeleteAccountPage() {
                 {busy ? "Verifying…" : "Verify"}
               </button>
               <div className="flex justify-between text-sm">
-                <button type="button" className="underline" disabled={busy} onClick={() => sendOtp()}>
-                  Resend OTP
+                <button
+                  type="button"
+                  className="underline disabled:no-underline disabled:opacity-50"
+                  disabled={busy || cooldown > 0}
+                  onClick={() => sendOtp()}
+                >
+                  {cooldown > 0 ? `Resend OTP in ${cooldown}s` : "Resend OTP"}
                 </button>
                 <button type="button" className="underline" onClick={() => setStep("phone")}>
                   Change number
