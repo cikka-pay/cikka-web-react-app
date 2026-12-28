@@ -14,8 +14,8 @@ export function SizzleSection() {
         scrollTrigger: {
           trigger: root.current as HTMLElement,
           start: "top top",
-          end: isMobile ? "+=75%" : "+=180%",
-          scrub: 0.3,
+          end: isMobile ? "+=180%" : "+=240%",
+          scrub: 0.8,
           pin: true,
           anticipatePin: 1,
           fastScrollEnd: true,

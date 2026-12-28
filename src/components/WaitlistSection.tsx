@@ -520,8 +520,8 @@ export function WaitlistSection() {
     offset: ["start start", "end end"],
   });
 
-  // Direct sync with Lenis smooth scroll — zero spring lag or freezing
-  const smoothProgress = scrollYProgress;
+  // A soft spring evens out fast swipes so the zoom glides instead of jumping
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 90, damping: 28, mass: 0.4 });
 
   // 1. OUTER CIRCLE ZOOM-IN TRANSFORMS
   const outerScale = useTransform(smoothProgress, [0, 0.35, 0.7, 0.95], [0.8, 1.0, 1.8, 3.2]);
@@ -563,7 +563,7 @@ export function WaitlistSection() {
     <div
       ref={containerRef}
       className="relative w-full bg-[#f4f5f8] select-none"
-      style={{ height: isMobile ? "110vh" : "150vh" }}
+      style={{ height: isMobile ? "230vh" : "260vh" }}
     >
       {/* Sticky Viewport Pinned Viewport with Navbar Clearance */}
       <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-center pt-[72px] sm:pt-[84px] pb-6 sm:pb-10 px-4 sm:px-8 md:px-12 overflow-hidden">

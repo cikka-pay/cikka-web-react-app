@@ -48,10 +48,9 @@ import {
 
 // Responsive window size hook with SSR-safe initial detection
 function useWindowSize() {
-  const [size, setSize] = useState(() => ({
-    width: typeof window !== "undefined" ? window.innerWidth : 1280,
-    height: typeof window !== "undefined" ? window.innerHeight : 800,
-  }));
+  // Start with the same size on server and client, then measure. Reading window here causes a
+  // hydration mismatch, and React keeps the server's desktop class names on phones.
+  const [size, setSize] = useState({ width: 1440, height: 900 });
   useEffect(() => {
     const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
     update();
@@ -199,18 +198,33 @@ function UnifiedPhoneShowcase() {
   const { width, height } = useWindowSize();
 
   // Responsive breakpoints
-  const isStacked = width < 1024;
+  // Landscape / near-square screens (unfolded foldables, iPad landscape, small laptops, rotated phones)
+  // are too short to stack text under the phone, so they sit side by side.
+  const isWide = width >= 640 && width >= height * 0.95;
+  const isStacked = width < 1024 && !isWide;
   const isMobile = width < 640;
   const isShortMobile = isMobile && height < 720;
-  const isTablet = width >= 640 && width < 1024;
+  const isTablet = width >= 640 && width < 1024 && !isWide;
   const isLargeDesktop = width >= 1280;
+  // Wide screens without the room the big-desktop design assumes: size everything from the viewport.
+  const isCompactWide = isWide && (width < 1280 || height < 850);
+
+  // Natural size of the phone mockup at each Tailwind breakpoint
+  const phoneH = width >= 1024 ? 660 : width >= 768 ? 630 : 580;
+  const fitScale = Math.min(0.88, (height - 100) / phoneH);
+  const textZoom = isCompactWide ? Math.min(1, height / 620) : 1;
+  const heroTop = Math.max(72, Math.round(height * 0.15)); // matches top-[max(72px,15dvh)] below
+  const heroFont = Math.min(116, Math.round(Math.min(height * 0.15, width * 0.11)));
 
   // Responsive phone X offset (how far it shifts left/right)
   // On stacked (<1024px), phone stays centered while text sits cleanly below in the lower half
-  const phoneShiftX = isStacked ? 0 : isLargeDesktop ? 275 : 210;
+  const phoneShiftX = isStacked ? 0 : isCompactWide ? Math.round(width * 0.25) : isLargeDesktop ? 275 : 210;
 
   // Hero start Y: phone enters from below, slides up as user scrolls
-  const heroStartY = isMobile ? 120 : isTablet ? 190 : 250;
+  // Compact wide: start the phone just under the two-line headline (which is ~1.8 font sizes tall).
+  const heroStartY = isCompactWide
+    ? Math.round(heroTop + heroFont * 1.8 + 20 - (height / 2 + 30 - (phoneH * fitScale) / 2))
+    : isMobile ? 120 : isTablet ? 190 : 250;
 
   // On mobile, dock the phone in the upper half just below the header so the text sits close beneath it
   const mobileDockY = Math.round(Math.max(isShortMobile ? 198 : 215, height * 0.275) - height / 2);
@@ -303,7 +317,7 @@ function UnifiedPhoneShowcase() {
   const phoneRotateX = useTransform(
     smoothProgress,
     [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
-    isStacked ? [0, 0, 0, 0, 0, 0] : [20, 0, 0, 0, 0, 0]
+    isStacked || isCompactWide ? [0, 0, 0, 0, 0, 0] : [20, 0, 0, 0, 0, 0]
   );
   const phoneRotateY = useTransform(
     smoothProgress,
@@ -313,7 +327,7 @@ function UnifiedPhoneShowcase() {
   const phoneScale = useTransform(
     smoothProgress,
     [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
-    [
+    isCompactWide ? Array(6).fill(fitScale) : [
       isMobile ? mobileScale - 0.03 : isTablet ? 0.62 : 0.86,
       isMobile ? mobileScale - 0.01 : isTablet ? 0.65 : 0.88,
       isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
@@ -361,10 +375,11 @@ function UnifiedPhoneShowcase() {
     <div
       ref={containerRef}
       className="relative w-full bg-[#000000] text-white selection:bg-purple-500/30 overflow-visible"
-      style={{ height: isMobile ? "165vh" : isTablet ? "280vh" : "420vh" }}
+      style={{ height: isMobile ? "320vh" : isTablet ? "340vh" : "420vh" }}
+      data-wide={isWide || undefined}
     >
       {/* Sticky Fullscreen Viewport */}
-      <div className="sticky top-0 h-[100dvh] sm:h-screen w-full overflow-hidden flex flex-col justify-between pt-14 sm:pt-24 pb-3 sm:pb-8 px-4 sm:px-12 lg:px-20">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-14 sm:pt-24 pb-3 sm:pb-8 px-4 sm:px-12 lg:px-20">
         {/* Ambient Radial Background Glows matching Reference */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
           {/* Main Following Purple Halo behind Phone */}
@@ -388,9 +403,9 @@ function UnifiedPhoneShowcase() {
             y: heroY,
             scale: heroScale,
           }}
-          className="absolute top-[150px] xs:top-[165px] sm:top-48 md:top-56 lg:top-28 xl:top-32 inset-x-0 mx-auto z-10 flex flex-col items-center text-center px-2 max-w-4xl pointer-events-none will-change-transform"
+          className={`absolute ${isCompactWide ? "top-[max(72px,15dvh)]" : "top-[150px] xs:top-[165px] sm:top-48 md:top-56 lg:top-28 xl:top-32"} inset-x-0 mx-auto z-10 flex flex-col items-center text-center px-2 max-w-4xl pointer-events-none will-change-transform`}
         >
-          <h1 className="font-sans font-bold tracking-[-0.045em] leading-[0.88] text-[4.25rem] xs:text-[5rem] sm:text-[6.25rem] md:text-[6.25rem] lg:text-[7.25rem] xl:text-[7.75rem] flex flex-col items-center justify-center select-none">
+          <h1 style={isCompactWide ? { fontSize: heroFont } : undefined} className="font-sans font-bold tracking-[-0.045em] leading-[0.88] text-[4.25rem] xs:text-[5rem] sm:text-[6.25rem] md:text-[6.25rem] lg:text-[7.25rem] xl:text-[7.75rem] flex flex-col items-center justify-center select-none">
             {/* Top Line: "We've" */}
             <span className="inline-block bg-gradient-to-r from-[#ffd3b6] via-[#fbcfe8] via-[#f472b6] via-[#c084fc] to-[#a5b4fc] bg-clip-text text-transparent pb-1">
               We've
@@ -411,13 +426,14 @@ function UnifiedPhoneShowcase() {
             visibility: quickActionsVisibility,
             x: quickActionsX,
             y: quickActionsY,
+            ...(isCompactWide && { scale: textZoom }),
           }}
-          className="absolute
+          className={isCompactWide ? "absolute left-[4%] top-1/2 -translate-y-1/2 z-30 w-[44%] flex flex-col justify-center items-center text-center will-change-transform" : `absolute
             left-0 right-0 mx-auto lg:left-14 xl:left-24 2xl:left-36 lg:right-auto
             top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[94%] xs:max-w-[390px] sm:max-w-[460px] lg:max-w-md xl:max-w-lg
             flex flex-col justify-center items-center lg:items-start
-            text-center lg:text-left px-2 lg:px-0 will-change-transform"
+            text-center lg:text-left px-2 lg:px-0 will-change-transform`}
         >
           <h2 className="font-sans font-bold tracking-[-0.035em] leading-[1.15] sm:leading-[1.1] text-lg xs:text-2xl sm:text-3xl lg:text-[2.85rem] xl:text-[3.35rem] pb-0.5 overflow-visible">
             <span className="inline-block sm:block bg-gradient-to-r from-[#ffd3b6] via-[#fbcfe8] to-[#f472b6] bg-clip-text text-transparent mr-1.5 sm:mr-0 pb-0.5">
@@ -474,19 +490,20 @@ function UnifiedPhoneShowcase() {
             visibility: largePaymentsVisibility,
             x: largePaymentsX,
             y: largePaymentsY,
+            ...(isCompactWide && { scale: textZoom }),
           }}
-          className="absolute
+          className={isCompactWide ? "absolute right-[3%] top-1/2 -translate-y-1/2 z-30 w-[46%] flex flex-col justify-center items-center text-center will-change-transform" : `absolute
             left-0 right-0 mx-auto lg:left-auto lg:right-14 xl:right-24 2xl:right-36
             top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[95%] xs:max-w-[420px] sm:max-w-[520px] lg:max-w-xl xl:max-w-2xl
             flex flex-col justify-center items-center lg:items-end
-            text-center lg:text-right px-2 lg:px-0 will-change-transform"
+            text-center lg:text-right px-2 lg:px-0 will-change-transform`}
         >
           {/* Ambient background glow behind Smart Navigation matching reference */}
           <div className="absolute -left-20 -top-24 w-80 h-80 bg-fuchsia-600/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
           <div className="w-full flex flex-col items-center lg:items-end">
-            <h2 className="font-sans font-bold tracking-tight leading-[1.08] text-2xl xs:text-3xl sm:text-5xl lg:text-[4.2rem] xl:text-[4.6rem] text-center lg:text-right pb-1 overflow-visible">
+            <h2 className={`font-sans font-bold tracking-tight leading-[1.08] text-2xl xs:text-3xl sm:text-5xl ${isCompactWide ? "" : "lg:text-[4.2rem] xl:text-[4.6rem] lg:text-right"} text-center pb-1 overflow-visible`}>
               <span className="block bg-gradient-to-r from-[#ffe4e6] via-[#fbcfe8] to-[#f472b6] bg-clip-text text-transparent pb-0.5">
                 Smart
               </span>

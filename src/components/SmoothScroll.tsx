@@ -86,6 +86,21 @@ export function SmoothScroll() {
       ScrollTrigger.refresh();
     }, 300);
 
+    // Sections change height after load (responsive layout, images, fonts). Re-measure every
+    // scroll trigger when that happens, otherwise animations further down never start.
+    let pageHeight = document.body.offsetHeight;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new ResizeObserver(() => {
+      if (Math.abs(document.body.offsetHeight - pageHeight) < 2) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        lenis.resize();
+        ScrollTrigger.refresh();
+        pageHeight = document.body.offsetHeight;
+      }, 200);
+    });
+    observer.observe(document.body);
+
     // Smooth in-page anchor scrolling with dynamic header offset
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -107,6 +122,8 @@ export function SmoothScroll() {
 
     return () => {
       clearTimeout(timer);
+      clearTimeout(refreshTimer);
+      observer.disconnect();
       document.removeEventListener("click", onClick);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("beforeunload", handleBeforeUnload);
