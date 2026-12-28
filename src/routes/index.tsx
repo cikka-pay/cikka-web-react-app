@@ -40,6 +40,7 @@ import { PhoneScreen1Canvas } from "../components/PhoneScreen1Canvas";
 import { PhoneScreen2Portfolio } from "../components/PhoneScreen2Portfolio";
 import { PhoneScreen3Features } from "../components/PhoneScreen3Features";
 import {
+  buildHomeFaqJsonLd,
   buildRouteHeadMeta,
   buildSoftwareApplicationJsonLd,
   SEO_CONFIG,
@@ -69,6 +70,10 @@ export const Route = createFileRoute("/")({
         {
           type: "application/ld+json",
           children: JSON.stringify(buildSoftwareApplicationJsonLd()),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(buildHomeFaqJsonLd()),
         },
       ],
     };

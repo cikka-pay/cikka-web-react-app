@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "name": "Cikka",
+  "description": "Cikka (Cikka Club, also searched as Sikka or Sikka Club) is India's rewarding credit card and BBPS bill payment platform operated by Sorvantis Platforms Pvt Ltd.",
+  "url": "https://www.cikka.club/",
+  "resources": [
+    {
+      "name": "LLMs Summary",
+      "type": "llms-txt",
+      "url": "https://www.cikka.club/llms.txt",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "LLMs Full Documentation",
+      "type": "llms-full-txt",
+      "url": "https://www.cikka.club/llms-full.txt",
+      "mediaType": "text/plain"
+    },
+    {
+      "name": "XML Sitemap",
+      "type": "sitemap",
+      "url": "https://www.cikka.club/sitemap.xml",
+      "mediaType": "application/xml"
+    },
+    {
+      "name": "Cikka Help Center",
+      "type": "documentation",
+      "url": "https://www.cikka.club/help-center",
+      "mediaType": "text/html"
+    },
+    {
+      "name": "Download Cikka App",
+      "type": "application",
+      "url": "https://www.cikka.club/get-app",
+      "mediaType": "text/html"
+    }
+  ]
+}

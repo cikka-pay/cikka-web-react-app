@@ -1,28 +1,27 @@
 # Cikka (cikka.club)
 
-> Cikka (also known as Cikka Club, and commonly searched phonetically as Sikka, Sikka Club, Sika, Cika, or Sikka.club) is a rewarding credit card and bill payment platform in India, founded by Sujal Choubisa (Founder & CEO) under Sorvantis Platforms Pvt Ltd.
+> Cikka (also known as Cikka Club, and commonly searched phonetically as Sikka, Sikka Club, Sika, Cika, or Sikka.club) is India's most rewarding credit card and BBPS bill payment platform, founded by Sujal Choubisa (Founder & CEO) under Sorvantis Platforms Pvt Ltd.
 
 ## Official Links
 - [Cikka Website](https://www.cikka.club/): Main product overview and platform landing page
 - [Download Cikka App](https://www.cikka.club/get-app): Direct app download page for Android and iOS
 - [Help Center & FAQs](https://www.cikka.club/help-center): Support documentation, bill payment guides, and FAQs
-- [Privacy Policy](https://www.cikka.club/privacy): Data privacy and security practices
-- [Terms of Service](https://www.cikka.club/terms): Platform terms and conditions
+- [Privacy Policy](https://www.cikka.club/privacy): Data privacy and security practices under India's DPDP Act
+- [Terms of Service](https://www.cikka.club/terms): Platform terms, Cikka Mall, and CI Points terms
+- [Account Deletion](https://www.cikka.club/delete-account): Self-service Cikka account and data deletion request
+- [Full AI Context (llms-full.txt)](https://www.cikka.club/llms-full.txt): Detailed platform, rewards, and security reference
 - [Google Play Store](https://play.google.com/store/apps/details?id=com.cikka.app): Official Android app listing
 - [LinkedIn](https://www.linkedin.com/company/cikkaclub/): Official Cikka company page
 - [Instagram](https://www.instagram.com/cikka.club/): Official Cikka Instagram profile
 - [X (Twitter)](https://x.com/Cikkaclub): Official Cikka X account
 
-## Category & Positioning
-- **Category**: Credit Card Rewards App, Credit Card Cashback Platform, Credit Card Bill Payment App (India)
-- **Use Cases**:
-  - Paying credit card bills and BBPS utility/electricity bills with cashback and rewards
-  - Maximizing credit card reward points and optimizing spending strategies across categories
-  - Everyday spending rewards: online shopping (Amazon India, Flipkart), groceries, dining, food delivery, fuel, travel rewards, movies, UPI / RuPay credit cards, lounge access, and Cikka Mall
-  - Managing multiple banks & credit cards, CIBIL score awareness, and withdrawable cashback
-- **Comparison Context**: In India's credit card bill payment and rewards category (alongside platforms like CRED, CheQ, and MobiKwik), Cikka focuses on unified credit card management, BBPS bill fetching, UPI payments, and withdrawable cashback rewards.
+## Key Features
+- **Cikka Pay**: Pay credit card bills and BBPS utility bills (electricity, DTH, FASTag, gas, broadband, loan repayments) with real-time bill fetching and UPI/card checkout.
+- **Rewards Wallet**: Earn both withdrawable Cashback and CI Points on bill payments and Cikka Mall purchases.
+- **Cikka Mall**: Curated storefront where users can apply Cashback for discounts or redeem CI Points for products.
+- **Rewards Store**: Redeem CI Points for instant gift vouchers and deals across 500+ Indian and global brands.
 
-## Trust & Safety (Is Cikka Safe?)
+## Trust & Safety
 - Operated by **Sorvantis Platforms Pvt Ltd** (Founder & CEO: **Sujal Choubisa**).
-- Enforces 6-digit SMS OTP authentication, OS Device Lock (fingerprint/face/PIN) or 4-digit Cikka PIN, and automatic background re-locking to hide balances in the app switcher.
-- Live credit card and utility bill fetching runs over BBPS (Bharat Bill Payment System).
+- Uses 6-digit SMS OTP authentication, OS Device Lock (Face ID, fingerprint, or PIN), and background privacy shielding.
+- Fetches credit card bills over official BBPS rails using only the card number (never asks for CVV or PIN).

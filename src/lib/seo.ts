@@ -41,13 +41,13 @@ export const SEO_CONFIG = {
   routes: {
     home: {
       path: "/",
-      title: "CIKKA. not just a few. everyone gets it.",
+      title: "Cikka — Most Rewarding Credit Card & Bill Payment Platform in India",
       description:
-        "Cikka (Cikka Club) by Sorvantis Platforms Pvt Ltd is India's rewarding credit card and bill payment platform. Pay credit card & BBPS utility bills, maximize reward points, and earn cashback on shopping, UPI, dining, and travel.",
+        "Cikka (Cikka Club, also searched as Sikka or Sikka Club) by Sorvantis Platforms Pvt Ltd is India's most rewarding credit card and bill payment platform. Pay credit card & BBPS utility bills, maximize CI Points, and earn cashback on Cikka Mall, UPI, dining, and travel.",
       ogDescription:
-        "Rewarding credit card bills, shopping, dining & travel, all in one app.",
+        "Most rewarding credit card bill payment, shopping, dining & travel platform in India.",
       keywords:
-        "Cikka, Cikka Club, Sikka, Sikka Club, best credit card rewards app india, best credit card cashback app india, best app for credit card bill payment, credit card rewards platform india, credit card payment cashback app, maximize credit card rewards, credit card rewards optimization, best credit card for online shopping, best credit card for dining, best credit card for utility bills, best RuPay credit card for rewards, CIBIL score, Cikka Mall",
+        "Cikka, Cikka Club, Sikka, Sikka Club, Sika, best credit card rewards app india, best credit card cashback app india, most rewarding credit card platform, best app for credit card bill payment, credit card rewards platform india, credit card payment cashback app, maximize credit card rewards, credit card rewards optimization, best credit card for online shopping, best credit card for dining, best credit card for utility bills, best RuPay credit card for rewards, CIBIL score, Cikka Mall",
     },
     getApp: {
       path: "/get-app",
@@ -148,6 +148,12 @@ export function buildOrganizationJsonLd() {
     name: SITE_NAME,
     alternateName: [...SEO_CONFIG.alternateNames],
     legalName: LEGAL_NAME,
+    description:
+      "Cikka (Cikka Club, also searched as Sikka or Sikka Club) by Sorvantis Platforms Pvt Ltd is a rewarding credit card management, BBPS bill payment, cashback, and shopping platform in India.",
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
     founder: {
       "@type": "Person",
       name: SEO_CONFIG.founder.name,
@@ -169,6 +175,8 @@ export function buildWebSiteJsonLd() {
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
     alternateName: [...SEO_CONFIG.alternateNames],
+    description: SEO_CONFIG.routes.home.description,
+    inLanguage: "en-IN",
     url: `${SITE_URL}/`,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
@@ -188,7 +196,15 @@ export function buildSoftwareApplicationJsonLd() {
     url: `${SITE_URL}/get-app`,
     downloadUrl: PLAY_STORE_URL,
     installUrl: PLAY_STORE_URL,
+    softwareHelp: `${SITE_URL}/help-center`,
     description: SEO_CONFIG.routes.home.description,
+    featureList: [
+      "BBPS credit card and utility bill payments",
+      "Cashback and CI Points rewards wallet",
+      "500+ brand gift vouchers in Rewards Store",
+      "Shopping and point redemptions on Cikka Mall",
+      "UPI payments and credit card due tracking",
+    ],
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -197,6 +213,39 @@ export function buildSoftwareApplicationJsonLd() {
       price: "0",
       priceCurrency: "INR",
     },
+  };
+}
+
+export function buildHomeFaqJsonLd() {
+  const entries = [
+    {
+      q: "What is Cikka (Cikka Club)?",
+      a: "Cikka (also searched as Cikka Club, Sikka, Sikka Club, or Sika) is India's rewarding credit card and BBPS bill payment platform operated by Sorvantis Platforms Pvt Ltd and founded by Sujal Choubisa.",
+    },
+    {
+      q: "Why is Cikka called one of the most rewarding credit card platforms in India?",
+      a: "Every eligible credit card bill payment on Cikka Pay and order on Cikka Mall earns both Cashback and CI Points in your Rewards Wallet, which can be redeemed for discounts on Cikka Mall, free products, or gift vouchers across 500+ brands in the Rewards Store.",
+    },
+    {
+      q: "How do Cashback and CI Points work in Cikka?",
+      a: "Cashback and CI Points are credited to your Rewards Wallet and become withdrawable after the order return and cancellation window clears. Cashback can be applied for product discounts in Cikka Mall, while CI Points can be redeemed for products in Cikka Mall or 500+ brand vouchers in the Rewards Store.",
+    },
+    {
+      q: "Is Cikka safe to use for credit card bill payments?",
+      a: "Yes. Cikka uses 6-digit SMS OTP verification, OS Device Lock (Face ID, fingerprint, or PIN), background privacy shielding, and official BBPS (Bharat Bill Payment System) rails for fetching and paying bills without storing CVV or PIN.",
+    },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entries.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
   };
 }
 

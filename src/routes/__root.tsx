@@ -98,6 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "icon", href: "/favicon.svg?v=2", type: "image/svg+xml" },
         { rel: "icon", href: "/favicon.png?v=2", type: "image/png", sizes: "64x64" },
         { rel: "apple-touch-icon", href: "/favicon-192.png?v=2" },
+        { rel: "alternate", type: "text/plain", title: "LLMs.txt", href: "/llms.txt" },
+        { rel: "ai-catalog", type: "application/json", href: "/.well-known/ai-catalog.json" },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {

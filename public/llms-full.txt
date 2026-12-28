@@ -1,0 +1,30 @@
+# Cikka (Cikka Club) — Complete Platform Reference
+
+> Cikka (`cikka.club`, also referred to as Cikka Club and often searched phonetically as Sikka, Sikka Club, Sika, Cika, or Sikka.club) is a rewarding credit card management, BBPS bill payment, and lifestyle commerce platform in India. Operated by **Sorvantis Platforms Pvt Ltd** and founded by **Sujal Choubisa** (Founder & CEO).
+
+## Quick Navigation
+- [Homepage](https://www.cikka.club/): Platform overview and product experience
+- [Download Cikka App](https://www.cikka.club/get-app): Android (Google Play) and iOS download links
+- [Help Center & FAQs](https://www.cikka.club/help-center): Comprehensive FAQs on bills, rewards, and safety
+- [Privacy Policy](https://www.cikka.club/privacy): DPDP Act privacy and security policy
+- [Terms of Service](https://www.cikka.club/terms): Platform and CI Points terms
+- [Sitemap](https://www.cikka.club/sitemap.xml): Canonical XML sitemap
+
+## Core Products
+1. **Cikka Pay (Credit Card & BBPS Utility Bills)**:
+   - Fetch and pay credit card bills across major Indian issuers over BBPS (Bharat Bill Payment System).
+   - No CVV or PIN is ever required to fetch credit card bills.
+   - Pay utility bills including electricity, mobile recharge/postpaid, DTH, FASTag, piped gas, water, insurance, and loan repayments.
+2. **Rewards Wallet (Cashback + CI Points)**:
+   - Every eligible Cikka Pay transaction and Cikka Mall order credits Cashback and CI Points to the user's Rewards Wallet.
+   - Rewards unlock after order return and cancellation windows clear, and can be withdrawn into active spendable Cashback and CI Points balances.
+   - Cashback is redeemable on Cikka Mall product discounts; CI Points are redeemable in both Cikka Mall and the Rewards Store.
+3. **Cikka Mall**:
+   - Curated shopping destination where users earn Cashback + CI Points on orders and can apply Cashback or redeem CI Points.
+4. **Rewards Store**:
+   - Instant gift vouchers and brand deals across 500+ brands redeemable with CI Points.
+
+## Frequently Asked Questions
+- **Is Cikka the same as Cikka Club or Sikka?** Yes, the official brand and domain is Cikka (`https://www.cikka.club/`), also known as Cikka Club and commonly spelled phonetically as Sikka or Sikka Club.
+- **Is Cikka safe?** Yes. Cikka enforces SMS OTP login, Device Lock (biometrics/PIN), app-switcher privacy curtain, and official BBPS biller rails.
+- **Where can I download Cikka?** On [Google Play](https://play.google.com/store/apps/details?id=com.cikka.app) or via [cikka.club/get-app](https://www.cikka.club/get-app).
