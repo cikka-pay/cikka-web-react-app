@@ -92,7 +92,11 @@ export function PhoneScreen3Features({ compact = false }: PhoneScreen3FeaturesPr
             </div>
 
             <div className="relative w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 shrink-0 flex items-center justify-center ml-2">
-              <button className="w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer p-0">
+              <button
+                type="button"
+                aria-label="Proceed to checkout"
+                className="w-6.5 h-6.5 sm:w-7.5 sm:h-7.5 rounded-full bg-white/[0.08] border border-white/15 flex items-center justify-center shadow-[0_3px_8px_rgba(0,0,0,0.35)] cursor-pointer p-0"
+              >
                 <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white stroke-[2.2]" />
               </button>
             </div>

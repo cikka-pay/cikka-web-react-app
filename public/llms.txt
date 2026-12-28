@@ -3,13 +3,15 @@
 > Cikka (also known as Cikka Club, and commonly searched phonetically as Sikka, Sikka Club, Sika, Cika, or Sikka.club) is a rewarding credit card and bill payment platform in India, founded by Sujal Choubisa (Founder & CEO) under Sorvantis Platforms Pvt Ltd.
 
 ## Official Links
-- Website: https://www.cikka.club/
-- Download App: https://www.cikka.club/get-app
-- Help Center & FAQs: https://www.cikka.club/help-center
-- Google Play Store: https://play.google.com/store/apps/details?id=com.cikka.app
-- LinkedIn: https://www.linkedin.com/company/cikkaclub/
-- Instagram: https://www.instagram.com/cikka.club/
-- X (Twitter): https://x.com/Cikkaclub
+- [Cikka Website](https://www.cikka.club/): Main product overview and platform landing page
+- [Download Cikka App](https://www.cikka.club/get-app): Direct app download page for Android and iOS
+- [Help Center & FAQs](https://www.cikka.club/help-center): Support documentation, bill payment guides, and FAQs
+- [Privacy Policy](https://www.cikka.club/privacy): Data privacy and security practices
+- [Terms of Service](https://www.cikka.club/terms): Platform terms and conditions
+- [Google Play Store](https://play.google.com/store/apps/details?id=com.cikka.app): Official Android app listing
+- [LinkedIn](https://www.linkedin.com/company/cikkaclub/): Official Cikka company page
+- [Instagram](https://www.instagram.com/cikka.club/): Official Cikka Instagram profile
+- [X (Twitter)](https://x.com/Cikkaclub): Official Cikka X account
 
 ## Category & Positioning
 - **Category**: Credit Card Rewards App, Credit Card Cashback Platform, Credit Card Bill Payment App (India)
