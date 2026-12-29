@@ -4,7 +4,11 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.cikka.app",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_RELEASE_SHA256_FINGERPRINT"]
+      "sha256_cert_fingerprints": [
+        "CC:70:96:C5:40:20:98:5A:7B:EB:2C:BC:33:4D:BD:7A:18:AB:25:FF:C1:AB:B8:53:44:74:DB:52:B8:70:0C:E8",
+        "36:C5:72:2C:AD:B9:C1:41:7B:65:54:AC:EE:74:31:E5:9B:18:0C:95:A9:13:CE:C0:5F:74:66:C8:6A:65:B1:48",
+        "22:AC:AD:0A:6D:07:3C:27:54:04:EC:98:01:D5:96:BF:E4:19:B6:E9:CC:AE:76:2B:2D:8E:CD:17:9A:9B:E2:59"
+      ]
     }
   }
 ]
