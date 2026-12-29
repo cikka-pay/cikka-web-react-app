@@ -46,6 +46,14 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // www is the main address. This redirect lives here (not in Vercel's domain settings) so that
+    // cikka.club/.well-known/* is still served directly: Android app-link checks reject redirects.
+    // Static files are served before this handler runs, so they are never redirected.
+    const url = new URL(request.url);
+    if (request.headers.get("host")?.toLowerCase() === "cikka.club" && !url.pathname.startsWith("/.well-known/")) {
+      return Response.redirect(`https://www.cikka.club${url.pathname}${url.search}`, 308);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
