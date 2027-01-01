@@ -224,11 +224,12 @@ function UnifiedPhoneShowcase() {
   // Compact wide: start the phone just under the two-line headline (which is ~1.8 font sizes tall).
   const heroStartY = isCompactWide
     ? Math.round(heroTop + heroFont * 1.8 + 20 - (height / 2 + 30 - (phoneH * fitScale) / 2))
-    : isMobile ? 120 : isTablet ? 190 : 250;
+    : isMobile ? Math.round(height * 0.28) : isTablet ? 190 : 250;
 
-  // On mobile, dock the phone in the upper half just below the header so the text sits close beneath it
-  const mobileDockY = Math.round(Math.max(isShortMobile ? 198 : 215, height * 0.275) - height / 2);
+  // On mobile, dock the phone in the upper half just below the header so the text sits cleanly beneath it
+  const mobileDockY = Math.round(Math.max(isShortMobile ? 182 : 200, height * 0.25) - height / 2);
   const mobileScale = isShortMobile ? 0.5 : 0.55;
+  const mobileHeroScale = isShortMobile ? 0.74 : 0.82;
 
   // Track scroll throughout the sequence
   const { scrollYProgress } = useScroll({
@@ -242,24 +243,24 @@ function UnifiedPhoneShowcase() {
   // --- 1. HERO STAGE ("We've Got You") ---
   const heroOpacity = useTransform(
     smoothProgress,
-    isMobile ? [0.0, 0.1, 0.2] : [0.0, 0.04, 0.09],
+    isMobile ? [0.0, 0.06, 0.12] : [0.0, 0.04, 0.09],
     [1, 0.1, 0]
   );
   const heroVisibility = useTransform(smoothProgress, (p) =>
-    p > (isMobile ? 0.21 : 0.09) ? "hidden" : "visible"
+    p > (isMobile ? 0.13 : 0.09) ? "hidden" : "visible"
   );
-  const heroY = useTransform(smoothProgress, isMobile ? [0.0, 0.2] : [0.0, 0.1], [0, -70]);
-  const heroScale = useTransform(smoothProgress, isMobile ? [0.0, 0.2] : [0.0, 0.1], [1, 0.94]);
+  const heroY = useTransform(smoothProgress, isMobile ? [0.0, 0.13] : [0.0, 0.1], [0, -70]);
+  const heroScale = useTransform(smoothProgress, isMobile ? [0.0, 0.13] : [0.0, 0.1], [1, 0.94]);
 
   // --- 2. QUICK ACTIONS STAGE (Left Column on desktop / Bottom on mobile) ---
   const quickActionsOpacity = useTransform(
     smoothProgress,
-    isMobile ? [0.2, 0.32, 0.56, 0.66] : [0.14, 0.24, 0.54, 0.62],
+    isMobile ? [0.24, 0.34, 0.56, 0.64] : [0.14, 0.24, 0.54, 0.62],
     [0, 1, 1, 0]
   );
   const quickActionsVisibility = useTransform(
     smoothProgress,
-    (p) => (p > (isMobile ? 0.18 : 0.12) && p < (isMobile ? 0.68 : 0.64) ? "visible" : "hidden")
+    (p) => (p > (isMobile ? 0.22 : 0.12) && p < (isMobile ? 0.66 : 0.64) ? "visible" : "hidden")
   );
   const quickActionsX = useTransform(
     smoothProgress,
@@ -304,20 +305,20 @@ function UnifiedPhoneShowcase() {
   // KEY SCROLL PARALLAX: When stacked (<1024px), phone docks in upper half giving clear space for text & cards below
   const phoneY = useTransform(
     smoothProgress,
-    isMobile ? [0.0, 0.16, 0.3, 1.0] : [0.0, 0.18, 0.3, 1.0],
+    isMobile ? [0.0, 0.12, 0.22, 1.0] : [0.0, 0.18, 0.3, 1.0],
     [
       heroStartY,
-      isMobile ? mobileDockY * 0.45 : 0,
+      isMobile ? (heroStartY + mobileDockY) * 0.45 : 0,
       isMobile ? mobileDockY : isTablet ? -165 : 0,
       isMobile ? mobileDockY : isTablet ? -165 : 0,
     ]
   );
 
-  // 3D Perspective Tilt (zero tilt on mobile for maximum 120fps GPU performance)
+  // 3D Perspective Tilt
   const phoneRotateX = useTransform(
     smoothProgress,
-    [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
-    isStacked ? [0, 0, 0, 0, 0, 0] : [20, 0, 0, 0, 0, 0]
+    isMobile ? [0.0, 0.12, 0.22, 0.56, 0.72, 1.0] : [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
+    [20, 0, 0, 0, 0, 0]
   );
   const phoneRotateY = useTransform(
     smoothProgress,
@@ -326,10 +327,10 @@ function UnifiedPhoneShowcase() {
   );
   const phoneScale = useTransform(
     smoothProgress,
-    [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
+    isMobile ? [0.0, 0.12, 0.22, 0.56, 0.72, 1.0] : [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
     isCompactWide ? Array(6).fill(fitScale) : [
-      isMobile ? mobileScale - 0.03 : isTablet ? 0.62 : 0.86,
-      isMobile ? mobileScale - 0.01 : isTablet ? 0.65 : 0.88,
+      isMobile ? mobileHeroScale : isTablet ? 0.62 : 0.86,
+      isMobile ? (mobileHeroScale + mobileScale) / 2 : isTablet ? 0.65 : 0.88,
       isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
       isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
       isMobile ? mobileScale : isTablet ? 0.68 : 0.88,
@@ -340,20 +341,20 @@ function UnifiedPhoneShowcase() {
   // Screen Content Crossfades inside the SINGLE Phone
   const screen1Opacity = useTransform(
     smoothProgress,
-    isMobile ? [0.0, 0.11, 0.21] : [0.0, 0.05, 0.1],
+    isMobile ? [0.0, 0.1, 0.2] : [0.0, 0.05, 0.1],
     [1, 0.2, 0]
   );
   const screen1Visibility = useTransform(smoothProgress, (p) =>
-    p > (isMobile ? 0.22 : 0.1) ? "hidden" : "visible"
+    p > (isMobile ? 0.21 : 0.1) ? "hidden" : "visible"
   );
   const screen2Opacity = useTransform(
     smoothProgress,
-    isMobile ? [0.2, 0.32, 0.56, 0.66] : [0.14, 0.24, 0.56, 0.64],
+    isMobile ? [0.22, 0.32, 0.56, 0.64] : [0.14, 0.24, 0.56, 0.64],
     [0, 1, 1, 0]
   );
   const screen2Visibility = useTransform(
     smoothProgress,
-    (p) => (p > (isMobile ? 0.18 : 0.12) && p < (isMobile ? 0.68 : 0.66) ? "visible" : "hidden")
+    (p) => (p > (isMobile ? 0.2 : 0.12) && p < (isMobile ? 0.66 : 0.66) ? "visible" : "hidden")
   );
   const screen3Opacity = useTransform(
     smoothProgress,
@@ -430,7 +431,7 @@ function UnifiedPhoneShowcase() {
           }}
           className={isCompactWide ? "absolute left-[4%] top-1/2 -translate-y-1/2 z-30 w-[44%] flex flex-col justify-center items-center text-center will-change-transform" : `absolute
             left-0 right-0 mx-auto lg:left-14 xl:left-24 2xl:left-36 lg:right-auto
-            top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[57%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[94%] xs:max-w-[390px] sm:max-w-[460px] lg:max-w-md xl:max-w-lg
             flex flex-col justify-center items-center lg:items-start
             text-center lg:text-left px-2 lg:px-0 will-change-transform`}
@@ -494,7 +495,7 @@ function UnifiedPhoneShowcase() {
           }}
           className={isCompactWide ? "absolute right-[3%] top-1/2 -translate-y-1/2 z-30 w-[46%] flex flex-col justify-center items-center text-center will-change-transform" : `absolute
             left-0 right-0 mx-auto lg:left-auto lg:right-14 xl:right-24 2xl:right-36
-            top-[55%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
+            top-[57%] sm:top-auto sm:bottom-28 md:bottom-32 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2
             z-30 w-full max-w-[95%] xs:max-w-[420px] sm:max-w-[520px] lg:max-w-xl xl:max-w-2xl
             flex flex-col justify-center items-center lg:items-end
             text-center lg:text-right px-2 lg:px-0 will-change-transform`}
