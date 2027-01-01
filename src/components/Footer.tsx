@@ -126,7 +126,7 @@ export function Footer() {
         {/* BOTTOM METADATA BAR */}
         <div className="pt-6 sm:pt-8 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-400 text-xs sm:text-sm border-t border-white/[0.06]">
           <p className="text-center sm:text-left text-slate-400 font-normal">
-            © 2026 Cikka | A product of Sorvantis Platforms Pvt Ltd
+            © 2027 Cikka | A product of Sorvantis Platforms Pvt Ltd
           </p>
           <nav
             aria-label="Footer navigation"

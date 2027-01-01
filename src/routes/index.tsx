@@ -317,7 +317,7 @@ function UnifiedPhoneShowcase() {
   const phoneRotateX = useTransform(
     smoothProgress,
     [0.0, 0.18, 0.30, 0.56, 0.72, 1.0],
-    isStacked || isCompactWide ? [0, 0, 0, 0, 0, 0] : [20, 0, 0, 0, 0, 0]
+    isStacked ? [0, 0, 0, 0, 0, 0] : [20, 0, 0, 0, 0, 0]
   );
   const phoneRotateY = useTransform(
     smoothProgress,
